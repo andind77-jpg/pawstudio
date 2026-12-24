@@ -1,221 +1,198 @@
 
-const response = (statusCode, body) => ({
-  statusCode,
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify(body)
-});
+const PAYPAL_API = 'https://api-m.sandbox.paypal.com';
+
+const {
+  PAYPAL_CLIENT_ID,
+  PAYPAL_CLIENT_SECRET,
+  PAYPAL_MERCHANT_ID
+} = process.env;
+
+function response(statusCode, data) {
+  return {
+    statusCode,
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  };
+}
 
 async function getAccessToken() {
   const credentials = Buffer.from(
-    `${process.env.PAYPAL_CLIENT_ID}:${process.env.PAYPAL_CLIENT_SECRET}`
+    `${PAYPAL_CLIENT_ID}:${PAYPAL_CLIENT_SECRET}`
   ).toString('base64');
 
-  const res = await fetch(
-    'https://api-m.sandbox.paypal.com/v1/oauth2/token',
-    {
-      method: 'POST',
-      headers: {
-        Authorization: `Basic ${credentials}`,
-        'Content-Type': 'application/x-www-form-urlencoded'
-      },
-      body: 'grant_type=client_credentials'
-    }
-  );
+  const res = await fetch(`${PAYPAL_API}/v1/oauth2/token`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Basic ${credentials}`,
+      'Content-Type': 'application/x-www-form-urlencoded'
+    },
+    body: 'grant_type=client_credentials'
+  });
 
   const data = await res.json();
 
   if (!res.ok || !data.access_token) {
-    throw new Error(`PayPal authentication failed: HTTP ${res.status}`);
+    throw new Error('Could not connect to PayPal.');
   }
 
   return data.access_token;
 }
 
-exports.handler = async (event) => {
-  if (event.httpMethod !== 'POST') {
-    return response(405, { error: 'Method not allowed.' });
+function verifyOrder(order) {
+  const unit = order.purchase_units?.[0];
+
+  if (order.intent !== 'CAPTURE') {
+    throw new Error('Invalid payment intent.');
   }
 
-  let stage = 'initialization';
+  if (!unit || order.purchase_units.length !== 1) {
+    throw new Error('Invalid purchase unit.');
+  }
+
+  if (unit.payee?.merchant_id !== PAYPAL_MERCHANT_ID) {
+    throw new Error('Merchant ID does not match.');
+  }
+
+  if (unit.amount?.currency_code !== 'USD') {
+    throw new Error('Invalid order currency.');
+  }
+
+  if (!/^\d+(\.\d{1,2})?$/.test(unit.amount?.value || '')) {
+    throw new Error('Invalid order amount.');
+  }
+
+  return unit;
+}
+
+function verifyCapture(capture, orderAmount) {
+  if (!capture || capture.status !== 'COMPLETED') {
+    throw new Error('Payment capture is not completed.');
+  }
+
+  if (
+    capture.amount?.currency_code !== 'USD' ||
+    capture.amount?.value !== orderAmount.value
+  ) {
+    throw new Error('Captured amount does not match.');
+  }
+
+  return {
+    success: true,
+    status: 'COMPLETED',
+    captureId: capture.id,
+    amount: capture.amount.value,
+    currency: 'USD'
+  };
+}
+
+exports.handler = async function (event) {
+  let stage = 'starting';
 
   try {
-    const {
-      PAYPAL_CLIENT_ID,
-      PAYPAL_CLIENT_SECRET,
-      PAYPAL_MERCHANT_ID
-    } = process.env;
-
-    if (!PAYPAL_CLIENT_ID ||
-        !PAYPAL_CLIENT_SECRET ||
-        !PAYPAL_MERCHANT_ID) {
-      throw new Error('Required PayPal environment variable is missing.');
+    if (event.httpMethod !== 'POST') {
+      return response(405, { error: 'Method not allowed.' });
     }
 
-    stage = 'reading_order_id';
-
-    const input = JSON.parse(event.body || '{}');
-    const orderId = input.orderId;
-
-    if (
-      typeof orderId !== 'string' ||
-      !/^[A-Z0-9-]{10,50}$/.test(orderId)
-    ) {
-      return response(400, {
-        error: 'Invalid PayPal order ID.',
-        stage
-      });
+    if (!PAYPAL_CLIENT_ID || !PAYPAL_CLIENT_SECRET || !PAYPAL_MERCHANT_ID) {
+      throw new Error('PayPal environment variables are missing.');
     }
 
-    stage = 'getting_access_token';
-    const token = await getAccessToken();
+    const { orderId } = JSON.parse(event.body || '{}');
 
-    const headers = {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json'
-    };
+    if (!orderId || !/^[A-Z0-9]+$/i.test(orderId)) {
+      return response(400, { error: 'Invalid order ID.' });
+    }
 
-    stage = 'looking_up_order';
+    stage = 'getting access token';
+    const accessToken = await getAccessToken();
+
+    stage = 'checking PayPal order';
 
     const orderRes = await fetch(
-      `https://api-m.sandbox.paypal.com/v2/checkout/orders/${encodeURIComponent(orderId)}`,
-      { method: 'GET', headers }
+      `${PAYPAL_API}/v2/checkout/orders/${encodeURIComponent(orderId)}`,
+      {
+        headers: { Authorization: `Bearer ${accessToken}` }
+      }
     );
 
     const order = await orderRes.json();
 
     if (!orderRes.ok) {
-      console.error('Order lookup failed:', {
-        status: orderRes.status,
-        name: order.name,
-        message: order.message
-      });
-
-      return response(502, {
-        error: 'PayPal order lookup failed.',
-        stage,
-        paypalStatus: orderRes.status,
-        paypalError: order.name || 'Unknown'
-      });
+      throw new Error(order.message || 'Could not retrieve PayPal order.');
     }
 
-    stage = 'verifying_order';
+    const unit = verifyOrder(order);
+    const orderAmount = unit.amount;
 
-    const unit = order.purchase_units?.[0];
-    const orderAmount = unit?.amount;
+    // Already completed: verify the existing capture.
+    // Never capture this order a second time.
+    if (order.status === 'COMPLETED') {
+      stage = 'verifying existing capture';
+
+      const capture = unit.payments?.captures?.find(
+        item => item.status === 'COMPLETED'
+      );
+
+      const result = verifyCapture(capture, orderAmount);
+
+      return response(200, {
+        ...result,
+        orderId: order.id
+      });
+    }
 
     if (order.status !== 'APPROVED') {
-      return response(402, {
-        error: 'Order is not approved.',
-        stage,
-        orderStatus: order.status
-      });
+      throw new Error(`Order status is ${order.status}, not APPROVED.`);
     }
 
-    if (order.intent !== 'CAPTURE') {
-      return response(402, {
-        error: 'Order intent is not CAPTURE.',
-        stage
-      });
-    }
-
-    if (order.purchase_units?.length !== 1) {
-      return response(402, {
-        error: 'Unexpected number of purchase units.',
-        stage
-      });
-    }
-
-    if (unit?.payee?.merchant_id !== PAYPAL_MERCHANT_ID) {
-      return response(402, {
-        error: 'Merchant ID does not match.',
-        stage,
-        merchantIdPresent: Boolean(unit?.payee?.merchant_id)
-      });
-    }
-
-    if (
-      orderAmount?.currency_code !== 'USD' ||
-      !/^\d+\.\d{2}$/.test(orderAmount?.value || '')
-    ) {
-      return response(402, {
-        error: 'Invalid order amount or currency.',
-        stage
-      });
-    }
-
-    stage = 'capturing_payment';
+    stage = 'capturing payment';
 
     const captureRes = await fetch(
-      `https://api-m.sandbox.paypal.com/v2/checkout/orders/${encodeURIComponent(orderId)}/capture`,
+      `${PAYPAL_API}/v2/checkout/orders/${encodeURIComponent(orderId)}/capture`,
       {
         method: 'POST',
-        headers,
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+          'Content-Type': 'application/json'
+        },
         body: '{}'
       }
     );
 
-    const result = await captureRes.json();
+    const capturedOrder = await captureRes.json();
 
     if (!captureRes.ok) {
-      console.error('PayPal capture failed:', {
-        status: captureRes.status,
-        name: result.name,
-        message: result.message
-      });
-
-      return response(502, {
-        error: 'PayPal capture failed.',
-        stage,
-        paypalStatus: captureRes.status,
-        paypalError: result.name || 'Unknown'
-      });
+      throw new Error(
+        capturedOrder.message || 'PayPal capture failed.'
+      );
     }
 
-    stage = 'verifying_capture';
-
-    const capture = result.purchase_units?.[0]?.payments?.captures?.[0];
-
-    if (
-      result.status !== 'COMPLETED' ||
-      capture?.status !== 'COMPLETED'
-    ) {
-      return response(402, {
-        error: 'Payment capture status is not COMPLETED.',
-        stage,
-        orderStatus: result.status,
-        captureStatus: capture?.status || 'Missing'
-      });
+    if (capturedOrder.status !== 'COMPLETED') {
+      throw new Error('PayPal payment is not completed.');
     }
 
-    if (
-      capture?.amount?.currency_code !== 'USD' ||
-      capture?.amount?.value !== orderAmount.value
-    ) {
-      return response(402, {
-        error: 'Captured amount does not match order amount.',
-        stage
-      });
-    }
+    const capturedUnit = capturedOrder.purchase_units?.[0];
+
+    const capture = capturedUnit?.payments?.captures?.find(
+      item => item.status === 'COMPLETED'
+    );
+
+    stage = 'verifying new capture';
+
+    const result = verifyCapture(capture, orderAmount);
 
     return response(200, {
-      success: true,
-      status: 'COMPLETED',
-      orderId: result.id,
-      captureId: capture.id,
-      amount: capture.amount.value,
-      currency: capture.amount.currency_code
+      ...result,
+      orderId: capturedOrder.id
     });
 
   } catch (error) {
-    console.error('Capture order error:', {
-      stage,
-      message: error.message
-    });
+    console.error('Capture error:', stage, error.message);
 
-    return response(500, {
-      error: 'Unable to verify PayPal payment.',
-      stage,
-      detail: error.message
+    return response(400, {
+      success: false,
+      error: error.message,
+      stage
     });
   }
 };
