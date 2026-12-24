@@ -26,7 +26,7 @@ async function getAccessToken() {
   ).toString('base64');
 
   const res = await fetch(
-    'https://api-m.sandbox.paypal.com/v1/oauth2/token',
+    'https://api-m.paypal.com/v1/oauth2/token',
     {
       method: 'POST',
       headers: {
