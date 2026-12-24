@@ -83,11 +83,100 @@ function cartPage() {
 
 layout(); grids(); productPage(); cartPage();
 
-// PAYPAL (later): send {items: getCart(), shipping address} to a Netlify Function.
-// The function recalculates prices, creates and captures the order using secrets
-// stored in Netlify environment variables. Never trust totals sent by the browser.
+// PAYPAL CHECKOUT
 const form = $('#checkout');
-if (form) form.onsubmit = e => {
-  e.preventDefault();
-  $('#checkout-note').textContent = 'Online payment is not open yet. No order was placed, you were not charged, and your details were not sent.';
-};
+const note = $('#checkout-note');
+
+async function postFunction(name, data) {
+  const res = await fetch(`/.netlify/functions/${name}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+
+  const result = await res.json();
+
+  if (!res.ok) {
+    throw new Error(result.error || 'Something went wrong.');
+  }
+
+  return result;
+}
+
+// Handle return from PayPal
+const params = new URLSearchParams(location.search);
+const paypalToken = params.get('token');
+
+if (params.get('paypal') === 'cancel') {
+  if (note) note.textContent = 'Payment was cancelled. Your cart is still saved.';
+}
+
+if (paypalToken) {
+  if (note) note.textContent = 'Verifying your PayPal payment...';
+
+  postFunction('capture-order', { orderId: paypalToken })
+    .then(result => {
+      if (!result.success || result.status !== 'COMPLETED') {
+        throw new Error('Payment could not be verified.');
+      }
+
+      saveCart([]);
+      location.href = 'thanks.html';
+    })
+    .catch(error => {
+      if (note) {
+        note.textContent = error.message +
+          ' Please contact us before trying to pay again.';
+      }
+    });
+}
+
+// Start checkout
+if (form) {
+  form.onsubmit = async e => {
+    e.preventDefault();
+
+    const button = form.querySelector('button[type="submit"], button:not([type])');
+    const originalText = button ? button.textContent : '';
+
+    try {
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Connecting to PayPal...';
+      }
+
+      note.textContent = 'Creating your order...';
+
+      const data = new FormData(form);
+
+      const shipping = {
+        name: data.get('name'),
+        email: data.get('email'),
+        address: data.get('address'),
+        city: data.get('city'),
+        state: data.get('state'),
+        zip: data.get('zip')
+      };
+
+      const result = await postFunction('create-order', {
+        items: getCart(),
+        shipping
+      });
+
+      if (!result.approvalUrl) {
+        throw new Error('PayPal approval link was not received.');
+      }
+
+      location.href = result.approvalUrl;
+
+    } catch (error) {
+      note.textContent = error.message;
+
+      if (button) {
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    }
+  };
+}
+
