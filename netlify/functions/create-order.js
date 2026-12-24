@@ -154,7 +154,7 @@ exports.handler = async (event) => {
     };
 
     const paypalRes = await fetch(
-      'https://api-m.sandbox.paypal.com/v2/checkout/orders',
+      'https://api-m.paypal.com/v2/checkout/orders',
       {
         method: 'POST',
         headers: {
