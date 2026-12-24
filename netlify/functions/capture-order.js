@@ -25,7 +25,7 @@ async function getAccessToken() {
   const data = await res.json();
 
   if (!res.ok || !data.access_token) {
-    throw new Error('Could not authenticate with PayPal.');
+    throw new Error(`PayPal authentication failed: HTTP ${res.status}`);
   }
 
   return data.access_token;
@@ -35,6 +35,8 @@ exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
     return response(405, { error: 'Method not allowed.' });
   }
+
+  let stage = 'initialization';
 
   try {
     const {
@@ -46,8 +48,10 @@ exports.handler = async (event) => {
     if (!PAYPAL_CLIENT_ID ||
         !PAYPAL_CLIENT_SECRET ||
         !PAYPAL_MERCHANT_ID) {
-      throw new Error('PayPal credentials are not configured.');
+      throw new Error('Required PayPal environment variable is missing.');
     }
+
+    stage = 'reading_order_id';
 
     const input = JSON.parse(event.body || '{}');
     const orderId = input.orderId;
@@ -56,9 +60,13 @@ exports.handler = async (event) => {
       typeof orderId !== 'string' ||
       !/^[A-Z0-9-]{10,50}$/.test(orderId)
     ) {
-      return response(400, { error: 'Invalid PayPal order ID.' });
+      return response(400, {
+        error: 'Invalid PayPal order ID.',
+        stage
+      });
     }
 
+    stage = 'getting_access_token';
     const token = await getAccessToken();
 
     const headers = {
@@ -66,7 +74,8 @@ exports.handler = async (event) => {
       'Content-Type': 'application/json'
     };
 
-    // 1. Retrieve and verify the order before capture.
+    stage = 'looking_up_order';
+
     const orderRes = await fetch(
       `https://api-m.sandbox.paypal.com/v2/checkout/orders/${encodeURIComponent(orderId)}`,
       { method: 'GET', headers }
@@ -75,27 +84,67 @@ exports.handler = async (event) => {
     const order = await orderRes.json();
 
     if (!orderRes.ok) {
-      console.error('PayPal order lookup failed:', order);
-      return response(502, { error: 'Unable to verify PayPal order.' });
+      console.error('Order lookup failed:', {
+        status: orderRes.status,
+        name: order.name,
+        message: order.message
+      });
+
+      return response(502, {
+        error: 'PayPal order lookup failed.',
+        stage,
+        paypalStatus: orderRes.status,
+        paypalError: order.name || 'Unknown'
+      });
     }
+
+    stage = 'verifying_order';
 
     const unit = order.purchase_units?.[0];
     const orderAmount = unit?.amount;
 
+    if (order.status !== 'APPROVED') {
+      return response(402, {
+        error: 'Order is not approved.',
+        stage,
+        orderStatus: order.status
+      });
+    }
+
+    if (order.intent !== 'CAPTURE') {
+      return response(402, {
+        error: 'Order intent is not CAPTURE.',
+        stage
+      });
+    }
+
+    if (order.purchase_units?.length !== 1) {
+      return response(402, {
+        error: 'Unexpected number of purchase units.',
+        stage
+      });
+    }
+
+    if (unit?.payee?.merchant_id !== PAYPAL_MERCHANT_ID) {
+      return response(402, {
+        error: 'Merchant ID does not match.',
+        stage,
+        merchantIdPresent: Boolean(unit?.payee?.merchant_id)
+      });
+    }
+
     if (
-      order.status !== 'APPROVED' ||
-      order.intent !== 'CAPTURE' ||
-      order.purchase_units?.length !== 1 ||
-      unit?.payee?.merchant_id !== PAYPAL_MERCHANT_ID ||
       orderAmount?.currency_code !== 'USD' ||
       !/^\d+\.\d{2}$/.test(orderAmount?.value || '')
     ) {
       return response(402, {
-        error: 'PayPal order verification failed.'
+        error: 'Invalid order amount or currency.',
+        stage
       });
     }
 
-    // 2. Capture the verified order.
+    stage = 'capturing_payment';
+
     const captureRes = await fetch(
       `https://api-m.sandbox.paypal.com/v2/checkout/orders/${encodeURIComponent(orderId)}/capture`,
       {
@@ -108,25 +157,58 @@ exports.handler = async (event) => {
     const result = await captureRes.json();
 
     if (!captureRes.ok) {
-      console.error('PayPal capture failed:', result);
+      console.error('PayPal capture failed:', {
+        status: captureRes.status,
+        name: result.name,
+        message: result.message
+      });
+
       return response(502, {
-        error: 'PayPal could not complete this payment.'
+        error: 'PayPal capture failed.',
+        stage,
+        paypalStatus: captureRes.status,
+        paypalError: result.name || 'Unknown'
       });
     }
+
+    stage = 'verifying_capture';
 
     const capturedUnit = result.purchase_units?.[0];
     const capture = capturedUnit?.payments?.captures?.[0];
 
-    // 3. Verify the captured payment.
-    if (
-      result.status !== 'COMPLETED' ||
-      capture?.status !== 'COMPLETED' ||
-      capture?.amount?.currency_code !== 'USD' ||
-      capture?.amount?.value !== orderAmount.value ||
-      capturedUnit?.payee?.merchant_id !== PAYPAL_MERCHANT_ID
-    ) {
+    if (result.status !== 'COMPLETED' ||
+        capture?.status !== 'COMPLETED') {
+      console.error('Capture status verification failed:', {
+        orderStatus: result.status,
+        captureStatus: capture?.status
+      });
+
       return response(402, {
-        error: 'Payment verification failed.'
+        error: 'Payment capture status is not COMPLETED.',
+        stage,
+        orderStatus: result.status,
+        captureStatus: capture?.status || 'Missing'
+      });
+    }
+
+    if (
+      capture?.amount?.currency_code !== 'USD' ||
+      capture?.amount?.value !== orderAmount.value
+    ) {
+      console.error('Capture amount verification failed.');
+
+      return response(402, {
+        error: 'Captured amount does not match order amount.',
+        stage
+      });
+    }
+
+    if (capturedUnit?.payee?.merchant_id !== PAYPAL_MERCHANT_ID) {
+      console.error('Captured merchant ID verification failed.');
+
+      return response(402, {
+        error: 'Captured merchant ID does not match.',
+        stage
       });
     }
 
@@ -140,9 +222,15 @@ exports.handler = async (event) => {
     });
 
   } catch (error) {
-    console.error('Capture order error:', error);
+    console.error('Capture order error:', {
+      stage,
+      message: error.message
+    });
+
     return response(500, {
-      error: 'Unable to verify PayPal payment.'
+      error: 'Unable to verify PayPal payment.',
+      stage,
+      detail: error.message
     });
   }
 };
