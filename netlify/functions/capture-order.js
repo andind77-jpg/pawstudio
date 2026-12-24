@@ -37,8 +37,15 @@ exports.handler = async (event) => {
   }
 
   try {
-    if (!process.env.PAYPAL_CLIENT_ID ||
-        !process.env.PAYPAL_CLIENT_SECRET) {
+    const {
+      PAYPAL_CLIENT_ID,
+      PAYPAL_CLIENT_SECRET,
+      PAYPAL_MERCHANT_ID
+    } = process.env;
+
+    if (!PAYPAL_CLIENT_ID ||
+        !PAYPAL_CLIENT_SECRET ||
+        !PAYPAL_MERCHANT_ID) {
       throw new Error('PayPal credentials are not configured.');
     }
 
@@ -54,36 +61,72 @@ exports.handler = async (event) => {
 
     const token = await getAccessToken();
 
-    const paypalRes = await fetch(
+    const headers = {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    };
+
+    // 1. Retrieve and verify the order before capture.
+    const orderRes = await fetch(
+      `https://api-m.sandbox.paypal.com/v2/checkout/orders/${encodeURIComponent(orderId)}`,
+      { method: 'GET', headers }
+    );
+
+    const order = await orderRes.json();
+
+    if (!orderRes.ok) {
+      console.error('PayPal order lookup failed:', order);
+      return response(502, { error: 'Unable to verify PayPal order.' });
+    }
+
+    const unit = order.purchase_units?.[0];
+    const orderAmount = unit?.amount;
+
+    if (
+      order.status !== 'APPROVED' ||
+      order.intent !== 'CAPTURE' ||
+      order.purchase_units?.length !== 1 ||
+      unit?.payee?.merchant_id !== PAYPAL_MERCHANT_ID ||
+      orderAmount?.currency_code !== 'USD' ||
+      !/^\d+\.\d{2}$/.test(orderAmount?.value || '')
+    ) {
+      return response(402, {
+        error: 'PayPal order verification failed.'
+      });
+    }
+
+    // 2. Capture the verified order.
+    const captureRes = await fetch(
       `https://api-m.sandbox.paypal.com/v2/checkout/orders/${encodeURIComponent(orderId)}/capture`,
       {
         method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        },
+        headers,
         body: '{}'
       }
     );
 
-    const result = await paypalRes.json();
+    const result = await captureRes.json();
 
-    if (!paypalRes.ok) {
+    if (!captureRes.ok) {
       console.error('PayPal capture failed:', result);
       return response(502, {
         error: 'PayPal could not complete this payment.'
       });
     }
 
-    const capture = result.purchase_units?.[0]?.payments?.captures?.[0];
+    const capturedUnit = result.purchase_units?.[0];
+    const capture = capturedUnit?.payments?.captures?.[0];
 
+    // 3. Verify the captured payment.
     if (
       result.status !== 'COMPLETED' ||
       capture?.status !== 'COMPLETED' ||
-      capture?.amount?.currency_code !== 'USD'
+      capture?.amount?.currency_code !== 'USD' ||
+      capture?.amount?.value !== orderAmount.value ||
+      capturedUnit?.payee?.merchant_id !== PAYPAL_MERCHANT_ID
     ) {
       return response(402, {
-        error: 'Payment has not been completed.'
+        error: 'Payment verification failed.'
       });
     }
 
