@@ -173,16 +173,12 @@ exports.handler = async (event) => {
 
     stage = 'verifying_capture';
 
-    const capturedUnit = result.purchase_units?.[0];
-    const capture = capturedUnit?.payments?.captures?.[0];
+    const capture = result.purchase_units?.[0]?.payments?.captures?.[0];
 
-    if (result.status !== 'COMPLETED' ||
-        capture?.status !== 'COMPLETED') {
-      console.error('Capture status verification failed:', {
-        orderStatus: result.status,
-        captureStatus: capture?.status
-      });
-
+    if (
+      result.status !== 'COMPLETED' ||
+      capture?.status !== 'COMPLETED'
+    ) {
       return response(402, {
         error: 'Payment capture status is not COMPLETED.',
         stage,
@@ -195,19 +191,8 @@ exports.handler = async (event) => {
       capture?.amount?.currency_code !== 'USD' ||
       capture?.amount?.value !== orderAmount.value
     ) {
-      console.error('Capture amount verification failed.');
-
       return response(402, {
         error: 'Captured amount does not match order amount.',
-        stage
-      });
-    }
-
-    if (capturedUnit?.payee?.merchant_id !== PAYPAL_MERCHANT_ID) {
-      console.error('Captured merchant ID verification failed.');
-
-      return response(402, {
-        error: 'Captured merchant ID does not match.',
         stage
       });
     }
