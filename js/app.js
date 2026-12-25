@@ -94,7 +94,7 @@ const form = $('#checkout');
 const note = $('#checkout-note');
 
 async function postFunction(name, data) {
-  const res = await fetch(`/.netlify/functions/${name}`, {
+ const res = await fetch(`/api/${name}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data)
