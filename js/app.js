@@ -21,6 +21,7 @@ function updateCount() { $('#count').textContent = getCart().reduce((n,i) => n +
 const NAV = [
   ['shop', 'Shop'],
   ['mission', 'Our Mission'],
+  ['donation', 'Donation'],
   ['behind-the-craft', 'Behind the Craft'],
   ['about', 'Our Story'],
   ['contact', 'Contact']
