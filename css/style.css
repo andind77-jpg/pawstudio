@@ -444,3 +444,129 @@ footer .logo {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* HOMEPAGE SECTIONS */
+
+.eyebrow {
+  color: var(--fuchsia);
+  font-size: .75rem;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.home-collections {
+  padding: 2rem 0 1rem;
+}
+
+.home-collections > p {
+  color: var(--muted);
+  margin-top: -.8rem;
+}
+
+.collection-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.collection-links a {
+  min-height: 150px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--emerald-light);
+  border-radius: 16px;
+  text-decoration: none;
+  font-size: 1.15rem;
+  font-weight: 800;
+  transition: transform .2s, background .2s;
+}
+
+.collection-links a:hover {
+  transform: translateY(-5px);
+  background: #d5e8dc;
+}
+
+.collection-links span {
+  color: var(--fuchsia);
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.home-origin {
+  margin-top: 5rem;
+  padding: clamp(2rem, 6vw, 5rem);
+  background: var(--emerald);
+  color: white;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.home-origin > div {
+  max-width: 650px;
+  position: relative;
+  z-index: 1;
+}
+
+.home-origin h2 {
+  margin-top: .5rem;
+  font-size: clamp(2rem, 4vw, 3.3rem);
+}
+
+.home-origin p:not(.eyebrow) {
+  color: rgba(255,255,255,.85);
+}
+
+.home-origin .eyebrow {
+  color: #ffb5d4;
+}
+
+.home-craft {
+  margin: 3rem 0;
+  padding: 3rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.home-craft h2 {
+  max-width: 750px;
+  margin: .5rem 0 1rem;
+}
+
+.home-craft > p:not(.eyebrow) {
+  max-width: 650px;
+  color: var(--muted);
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--fuchsia);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+@media(max-width:800px) {
+  .collection-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:420px) {
+  .collection-links a {
+    min-height: 120px;
+    padding: 1rem;
+    font-size: 1rem;
+  }
+}
+
+
