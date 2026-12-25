@@ -1,4 +1,4 @@
-const SHIPPING = 9.99, KEY = 'pawstudio-cart';z
+const SHIPPING = 9.99, KEY = 'pawstudio-cart';
 const $ = s => document.querySelector(s);
 const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
 const find = id => PRODUCTS.find(p => p.id === id);
