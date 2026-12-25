@@ -1,4 +1,4 @@
-z
+
 const PAYPAL_API = 'https://api-m.paypal.com';
 
 function response(data, status = 200) {
