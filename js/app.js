@@ -18,7 +18,13 @@ function saveCart(cart) {
 }
 function updateCount() { $('#count').textContent = getCart().reduce((n,i) => n + i.qty, 0); }
 
-const NAV = [['index','Home'],['shop','Shop All'],['cats','Cats'],['dogs','Dogs'],['sleepwear','Sleepwear'],['lounge-pants','Lounge Pants'],['about','About'],['contact','Contact']];
+const NAV = [
+  ['shop', 'Shop'],
+  ['mission', 'Our Mission'],
+  ['behind-the-craft', 'Behind the Craft'],
+  ['about', 'Our Story'],
+  ['contact', 'Contact']
+];
 function layout() {
   $('header').innerHTML = `<a class="logo" href="index.html">PAW STUDIO</a>
     <button id="menu" aria-expanded="false">Menu</button>
