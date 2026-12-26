@@ -7,7 +7,9 @@ const PRODUCTS = {
   'good-dog': { name: 'Good Dog Pajama Set', price: 44 },
   'puppy-dream': { name: 'Puppy Dream Nightgown', price: 30 },
   'walkies-pants': { name: 'Sunday Walkies Lounge Pants', price: 34 },
-  'dachshund-pants': { name: 'Long Dog Lounge Pants', price: 29 }
+  'dachshund-pants': { name: 'Long Dog Lounge Pants', price: 29 },
+  'cat-embroidered-pajama-set-women': { name: 'Funny Cat Embroidered Pajama Set', price: 27.45 },
+  'floral-heart-ruffle-pajama-set-women': { name: 'Love Floral Heart Pajama Set', price: 27.45 }
 };
 
 const SHIPPING = 9.99;

@@ -472,3 +472,14 @@ header .logo::after {
 
 /* Header HP: tombol Menu dan Cart tetap sebaris dengan logo */
 @media(max-width:800px){header{gap:.5rem;padding:.8rem 4vw}header .logo{font-size:1.2rem;margin-right:auto}header .logo::after{font-size:.62rem}#menu,.bag{padding:.35rem .7rem;font-size:.85rem}}
+
+/* Galeri foto/video dan tabel ukuran di halaman produk */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-content:start;min-width:0}
+.gallery>*{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.gallery>:first-child{grid-column:1/-1}
+.gallery video{object-fit:contain;background:#000}
+.size-guide{width:100%;border-collapse:collapse;font-size:.85rem}
+.size-guide th,.size-guide td{padding:.4rem;text-align:left;border-bottom:1px solid #ddd}
+.model{display:inline-block;padding:.5rem 1rem;border:1px solid #999;border-radius:99px;text-decoration:none}
+.model.active{background:#465548;color:#fff}
+.size-wrap{overflow-x:auto}
