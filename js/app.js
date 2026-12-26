@@ -58,12 +58,13 @@ function productPage() {
   const media = `<img src="${p.image}" alt="${p.name}" width="400" height="500">` +
     (p.videos || []).map(v => `<video src="${v.src}" poster="${v.poster}" controls playsinline preload="none"></video>`).join('') +
     (p.photos || []).map(src => `<img src="${src}" alt="${p.name} detail" loading="lazy">`).join('');
-  const guide = p.sizeGuide ? `<h2>Size guide (inches)</h2><div class="size-wrap"><table class="size-guide"><tr>${['Size','Bust','Shoulder','Top length','Sleeve','Waist','Hips','Pants'].map(h => `<th>${h}</th>`).join('')}</tr>${p.sizeGuide.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div><p>Asian sizing runs small. We suggest ordering 1–2 sizes up. Measurements may vary by about 1 inch, and colors may look slightly different on screen.</p>` : '';
+  const guide = p.sizeGuide ? `<h2>Size guide (inches)</h2><div class="size-wrap"><table class="size-guide"><tr>${(p.guideHead || ['Size','Bust','Shoulder','Top length','Sleeve','Waist','Hips','Pants']).map(h => `<th>${h}</th>`).join('')}</tr>${p.sizeGuide.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div><p>${p.guideNote || 'Asian sizing runs small. We suggest ordering 1–2 sizes up. Measurements may vary by about 1 inch, and colors may look slightly different on screen.'}</p>` : '';
   const models = p.models ? `<p>Style</p><p>${p.models.map(([label,id]) => `<a class="model${id === p.id ? ' active' : ''}" href="product.html?id=${id}">${label}</a>`).join(' ')}</p>` : '';
   box.innerHTML = `${p.videos || p.photos ? `<div class="gallery">${media}</div>` : media}
     <form><h1>${p.name}</h1>${priceHTML(p)}<p>${p.description}</p>${models}
     ${choices('Size', p.sizes || SIZES)}${choices('Color', p.colors)}
     <button class="btn">Add to cart</button><p role="status" id="note"></p>${guide}</form>`;
+  if (p.colorImages) box.querySelectorAll('input[name=Color]').forEach(r => r.onchange = () => { box.querySelector('img').src = p.colorImages[r.value]; });
   box.querySelector('form').onsubmit = e => {
     e.preventDefault();
     const d = new FormData(e.target), size = d.get('Size'), color = d.get('Color');

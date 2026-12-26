@@ -9,12 +9,13 @@ const PRODUCTS = {
   'walkies-pants': { name: 'Sunday Walkies Lounge Pants', price: 34 },
   'dachshund-pants': { name: 'Long Dog Lounge Pants', price: 29 },
   'cat-embroidered-pajama-set-women': { name: 'Funny Cat Embroidered Pajama Set', price: 27.45 },
-  'floral-heart-ruffle-pajama-set-women': { name: 'Love Floral Heart Pajama Set', price: 27.45 }
+  'floral-heart-ruffle-pajama-set-women': { name: 'Love Floral Heart Pajama Set', price: 27.45 },
+  'dachshund-polka-dot-short-pajama-set-women': { name: 'Dachshund Polka Dot Short Pajama Set', price: 17.84 }
 };
 
 const SHIPPING = 9.99;
 const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL'];
-const COLORS = ['Cocoa', 'Blush', 'Ivory', 'Oat'];
+const COLORS = ['Cocoa', 'Blush', 'Ivory', 'Oat', 'White', 'Dusty Pink', 'Pink'];
 
 const PAYPAL_API = 'https://api-m.paypal.com';
 
