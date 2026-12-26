@@ -1,0 +1,8 @@
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.note,.closing{border-radius:14px;padding:1.6rem}
+.closing{text-align:center;margin-top:1rem}
+.closing h2{max-width:720px;margin:0 auto .8rem}
+.closing p{max-width:680px;margin:.5rem auto}
+.closing .btn{margin:.25rem}
+@media(max-width:800px){.trio{grid-template-columns:1fr}}
+@media(min-width:601px){.banner img{max-height:420px}}
