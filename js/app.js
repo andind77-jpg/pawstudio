@@ -2,8 +2,8 @@ const SHIPPING = 9.99, KEY = 'pawstudio-cart';
 const $ = s => document.querySelector(s);
 const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
 const find = id => PRODUCTS.find(p => p.id === id);
-const priceOf = p => p.sale ?? p.price;
-const priceHTML = p => p.sale ? `<span class="price">${money(p.sale)} <s>${money(p.price)}</s></span>` : `<span class="price">${money(p.price)}</span>`;
+const priceOf = (p, size) => p.sizePrices?.[size] ?? p.sale ?? p.price;
+const priceHTML = p => p.sizePrices ? `<span class="price">From ${money(Math.min(...Object.values(p.sizePrices)))}</span>` : p.sale ? `<span class="price">${money(p.sale)} <s>${money(p.price)}</s></span>` : `<span class="price">${money(p.price)}</span>`;
 
 // Cart stores only id, size, color and quantity. Prices always come from products.js.
 let memory = [];
@@ -72,6 +72,7 @@ function productPage() {
     ${choices('Size', p.sizes || SIZES)}${choices('Color', p.colors)}
     <button class="btn">Add to cart</button><p role="status" id="note"></p>${guide}</form>`;
   if (p.colorImages) box.querySelectorAll('input[name=Color]').forEach(r => r.onchange = () => { box.querySelector('img').src = p.colorImages[r.value]; });
+  if (p.sizePrices) box.querySelectorAll('input[name=Size]').forEach(r => r.onchange = () => { box.querySelector('form .price').textContent = money(priceOf(p, r.value)); });
   box.querySelector('form').onsubmit = e => {
     e.preventDefault();
     const d = new FormData(e.target), size = d.get('Size'), color = d.get('Color');
@@ -87,10 +88,10 @@ function cartPage() {
   const cart = getCart();
   $('#checkout').hidden = !cart.length;
   if (!cart.length) { box.innerHTML = '<p>Your cart is empty. <a href="shop.html">Find your pajamas</a>.</p>'; return; }
-  const sub = cart.reduce((s,i) => s + priceOf(find(i.id)) * i.qty, 0);
+  const sub = cart.reduce((s,i) => s + priceOf(find(i.id), i.size) * i.qty, 0);
   box.innerHTML = cart.map((i,n) => { const p = find(i.id); return `<div class="line">
     <img src="${p.image}" alt="" width="80" height="100">
-    <div><strong>${p.name}</strong><br><span class="variant"></span><br>${money(priceOf(p))}</div>
+    <div><strong>${p.name}</strong><br><span class="variant"></span><br>${money(priceOf(p, i.size))}</div>
     <input type="number" min="1" max="10" value="${i.qty}" data-n="${n}" aria-label="Quantity of ${p.name}">
     <button class="link" data-remove="${n}">Remove</button></div>`; }).join('') +
     `<p class="totals">Subtotal: ${money(sub)}<br>US shipping: ${money(SHIPPING)}<br><strong>Estimated total: ${money(sub + SHIPPING)}</strong></p>`;
@@ -120,13 +121,14 @@ function search() {
 // Category and collection filters. Only groups that have products are shown.
 function categories() {
   const grid = $('[data-grid="all"]'); if (!grid) return;
-  const labels = {'for-humans':'For Humans','for-pets':'For Pets','matching':'Matching Collection','home-living':'Home & Living',
-    'for-humans/sleepwear':'Sleepwear','for-humans/lounge-pants':'Lounge Pants','for-humans/bags':'Bags','Everyday':'Everyday','Atelier':'Atelier'};
+  // Label dibuat otomatis, jadi kategori baru langsung muncul tanpa ubah kode
+  const special = {'matching':'Matching Collection','home-living':'Home & Living','for-humans/wallets':'Wallets & Pouches'};
+  const labelOf = g => special[g] || g.split('/').pop().split('-').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
   const shown = PRODUCTS.filter(p => !p.hidden);
   const inGroup = (p, g) => p.collection === g || p.category === g || (p.category || '').startsWith(g + '/');
-  const links = Object.keys(labels).filter(g => shown.some(p => inGroup(p, g)));
+  const groups = [...new Set(shown.flatMap(p => [(p.category || '').split('/')[0], p.category, p.collection]).filter(Boolean))].sort();
   const bar = document.createElement('p');
-  bar.innerHTML = [`<a href="shop.html">All</a>`, ...links.map(g => `<a href="shop.html?cat=${g}">${labels[g]}</a>`)].join(' · ');
+  bar.innerHTML = [`<a href="shop.html">All</a>`, ...groups.map(g => `<a href="shop.html?cat=${g}">${labelOf(g)}</a>`)].join(' · ');
   grid.before(bar);
   const cat = new URLSearchParams(location.search).get('cat');
   if (!cat) return;

@@ -392,21 +392,22 @@ const PRODUCTS = [
   "id": "dachshund-short-sleeve-pajamas-for-women",
   "name": "Dachshund Short Sleeve Pajamas for Women",
   "seoTitle": "Dachshund Short Sleeve Pajamas for Women",
-  "metaDescription": "Dachshund Short Sleeve Pajamas for Women with two sets, cartoon. A sweet gift for dog moms. Shop yours.\nLabrador, Husky, Yorkie, Cihuahua, Pug, sleepwear",
+  "metaDescription": "Dachshund pajamas for women with a short sleeve top and shorts. Also in other dog designs. Shop yours.",
   "hook": "POV: your dachshund isn’t the only cute one on the couch.",
-  "description": "Meet your new dachshund short sleeve pajamas for women. You get short sleeves, a round neck and matching shorts. Look closely and you’ll find two sets, cartoon. The fabric is 95% cotton 5% spandex. Pull it on for bed, for slow Sunday mornings, or for a night on the couch with your favorite show. Looking for a gift for dog moms? This one works for birthdays and holidays, and it’s easy to wrap. It works as everyday women’s loungewear too, so it won’t sit in a drawer waiting for a special night. Before you order, grab a tape measure and check the size guide. Sizes can run differently from US brands.\nAvailable on Others Motif are : Labrador, Yorkie, Husky, Cihuahua, Pug's Mama",
-  "alt": "Woman wearing dachshund short sleeve pajamas",
+  "description": "These dog pajamas for women come with a short sleeve, round neck top and matching shorts. Choose the Xmas Dachshund design, or pick a Labrador, Yorkie, Husky, Chihuahua or Pug set instead. The fabric is 95% cotton and 5% spandex, comfortable for sleeping and slow weekends. A sweet gift for dog moms. Check the size guide before you order.",
+  "alt": "Woman wearing a short sleeve dog print pajama set with shorts",
   "tags": [
    "dachshund",
    "dog",
    "pajamas",
    "sleepwear",
+   "shorts",
    "women",
-   "Labrador",
-   "Yorkie",
-   "Husky",
-   "Cihuahua",
-   "Pug"
+   "labrador",
+   "yorkie",
+   "husky",
+   "chihuahua",
+   "pug"
   ],
   "pet": "dog",
   "type": "sleepwear",
@@ -431,9 +432,9 @@ const PRODUCTS = [
    "XL",
    "XXL"
   ],
-  "image": "images/dachshund-short-sleeve-pajamas-for-women-01.jpg",
+  "image": "images/dachshund-short-sleeve-pajamas-for-women-10.jpg",
   "photos": [
-   "images/dachshund-short-sleeve-pajamas-for-women-02.jpg",
+   "images/dachshund-short-sleeve-pajamas-for-women-01.jpg",
    "images/dachshund-short-sleeve-pajamas-for-women-03.jpg",
    "images/dachshund-short-sleeve-pajamas-for-women-04.jpg",
    "images/dachshund-short-sleeve-pajamas-for-women-05.jpg",
@@ -441,7 +442,6 @@ const PRODUCTS = [
    "images/dachshund-short-sleeve-pajamas-for-women-07.jpg",
    "images/dachshund-short-sleeve-pajamas-for-women-08.jpg",
    "images/dachshund-short-sleeve-pajamas-for-women-09.jpg",
-   "images/dachshund-short-sleeve-pajamas-for-women-10.jpg",
    "images/dachshund-short-sleeve-pajamas-for-women-11.jpg"
   ],
   "colorImages": {
@@ -515,41 +515,37 @@ const PRODUCTS = [
   "id": "dachshund-print-t-shirt-for-women",
   "name": "Dachshund Print T Shirt for Women",
   "seoTitle": "Dachshund Print T Shirt for Women",
-  "metaDescription": "Dachshund Print T Shirt for Women with cartoon, flower, whimsical, animation. A sweet gift for dog moms. Shop yours.",
+  "metaDescription": "Dachshund t shirt for women with a round neck and playful dachshund art. A sweet gift for dog moms. Shop yours.",
   "hook": "POV: your dachshund isn’t the only cute one on the couch.",
-  "description": "Meet your new dachshund print t shirt for women. You get long sleeves and a o-neck. Look closely and you’ll find cartoon, flower, whimsical, animation. The fabric is polyester. Pull it on for bed, for slow Sunday mornings, or for a night on the couch with your favorite show. Looking for a gift for dog moms? This one works for birthdays and holidays, and it’s easy to wrap. It works as everyday women’s loungewear too, so it won’t sit in a drawer waiting for a special night. Before you order, grab a tape measure and check the size guide. Sizes can run differently from US brands.",
-  "alt": "Woman wearing dachshund print t shirt",
+  "description": "This dachshund t shirt for women has short sleeves, a round neck and playful dachshund artwork on the front. Wear it with jeans, shorts or a skirt for an easy everyday look. It is a cheerful pick for dog moms and anyone who loves a sausage dog. The fabric is polyester. Choose your design and check your measurements before you order.",
+  "alt": "Woman wearing a white t shirt with a dachshund and pink heart balloon print",
   "tags": [
    "dachshund",
    "dog",
-   "pajamas",
-   "sleepwear",
-   "women",
-   "tshirt",
-   "dog lovers",
-   "cartoon",
-   "dog mama tshirt"
+   "t-shirt",
+   "apparel",
+   "women"
   ],
   "pet": "dog",
-  "type": "sleepwear",
-  "category": "for-humans/sleepwear",
+  "type": "apparel",
+  "category": "for-humans/apparel",
   "collection": "Everyday",
   "price": 20.78,
   "sale": null,
   "colors": [
-   "60936",
-   "60927",
-   "91962",
-   "60935",
-   "60934",
-   "60933",
-   "60932",
-   "60931",
-   "60930",
-   "60929",
-   "60928",
-   "60926",
-   "60925"
+   "Design 60925",
+   "Design 60926",
+   "Design 60927",
+   "Design 60928",
+   "Design 60929",
+   "Design 60930",
+   "Design 60931",
+   "Design 60932",
+   "Design 60933",
+   "Design 60934",
+   "Design 60935",
+   "Design 60936",
+   "Design 91962"
   ],
   "sizes": [
    "S",
@@ -575,38 +571,36 @@ const PRODUCTS = [
    "images/dachshund-print-t-shirt-for-women-14.jpg"
   ],
   "colorImages": {
-   "60925": "images/dachshund-print-t-shirt-for-women-01.jpg",
-   "60926": "images/dachshund-print-t-shirt-for-women-14.jpg",
-   "60927": "images/dachshund-print-t-shirt-for-women-07.jpg",
-   "60928": "images/dachshund-print-t-shirt-for-women-13.jpg",
-   "60929": "images/dachshund-print-t-shirt-for-women-12.jpg",
-   "60930": "images/dachshund-print-t-shirt-for-women-11.jpg",
-   "60931": "images/dachshund-print-t-shirt-for-women-10.jpg",
-   "60932": "images/dachshund-print-t-shirt-for-women-09.jpg",
-   "60933": "images/dachshund-print-t-shirt-for-women-05.jpg",
-   "60934": "images/dachshund-print-t-shirt-for-women-04.jpg",
-   "60935": "images/dachshund-print-t-shirt-for-women-03.jpg",
-   "60936": "images/dachshund-print-t-shirt-for-women-02.jpg",
-   "91962": "images/dachshund-print-t-shirt-for-women-08.jpg"
+   "Design 60925": "images/dachshund-print-t-shirt-for-women-01.jpg",
+   "Design 60926": "images/dachshund-print-t-shirt-for-women-14.jpg",
+   "Design 60927": "images/dachshund-print-t-shirt-for-women-07.jpg",
+   "Design 60928": "images/dachshund-print-t-shirt-for-women-13.jpg",
+   "Design 60929": "images/dachshund-print-t-shirt-for-women-12.jpg",
+   "Design 60930": "images/dachshund-print-t-shirt-for-women-11.jpg",
+   "Design 60931": "images/dachshund-print-t-shirt-for-women-10.jpg",
+   "Design 60932": "images/dachshund-print-t-shirt-for-women-09.jpg",
+   "Design 60933": "images/dachshund-print-t-shirt-for-women-05.jpg",
+   "Design 60934": "images/dachshund-print-t-shirt-for-women-04.jpg",
+   "Design 60935": "images/dachshund-print-t-shirt-for-women-03.jpg",
+   "Design 60936": "images/dachshund-print-t-shirt-for-women-02.jpg",
+   "Design 91962": "images/dachshund-print-t-shirt-for-women-08.jpg"
   }
  },
  {
   "id": "dog-pajama-set-for-women-cute-puppy-short-pajama",
-  "name": "Dog Pajama Set for Women, cute puppy short pajama",
+  "name": "Dog Pajama Set for Women, Cami and Shorts",
   "seoTitle": "Dog Pajama Set for Women with Shorts",
-  "metaDescription": "Dog Pajama Set for Women with matching shorts. Puppy Print Short Pajama, A sweet gift for dog moms. Shop yours.",
+  "metaDescription": "Dog pajama set for women with a cami top and matching puppy print shorts. A sweet gift for dog moms. Shop yours.",
   "hook": "POV: your dog isn’t the only cute one on the couch.",
-  "description": "Cute Dog Print Pajama Set for Women – Soft, Comfy Short Summer PJs. Shop Your New Favorite Sleepwear!\n***\nMeet your new dog pajama set for women. You get short sleeves, a round neck and matching shorts. The fabric is 95% polyester, 5% spandex. Pull it on for bed, for slow Sunday mornings, or for a night on the couch with your favorite show. Looking for a gift for dog moms? This one works for birthdays and holidays, and it’s easy to wrap. It works as everyday women’s loungewear too, so it won’t sit in a drawer waiting for a special night. Before you order, grab a tape measure and check the size guide. Sizes can run differently from US brands.",
-  "alt": "Puppy short pajama for women",
+  "description": "This dog pajama set for women pairs a thin strap cami with matching shorts in a sweet puppy print. It is light and easy for warm nights and lazy weekends. The fabric is 95% polyester and 5% spandex. A cute gift for dog moms and dachshund fans. Check the size guide before you order.",
+  "alt": "Woman wearing an ivory dog print cami and shorts pajama set",
   "tags": [
    "dog",
+   "dachshund",
    "pajamas",
    "sleepwear",
-   "women",
-   "dachshund cartoon",
-   "short pants",
-   "puppy",
-   "whimsical dog"
+   "shorts",
+   "women"
   ],
   "pet": "dog",
   "type": "sleepwear",
@@ -665,23 +659,22 @@ const PRODUCTS = [
   ]
  },
  {
-  "id": "dachshund-print-hoodie-for-women",
-  "name": "Dachshund Print Hoodie for Women",
-  "seoTitle": "Dachshund Print Hoodie for Women",
-  "metaDescription": "Dachshund Print Hoodie for Women with long sleeves. A sweet gift for dog moms. Shop yours.",
-  "hook": "Happiness Comes in a Long Little Package",
-  "description": "Everything Is Better with Dachshunds! Cute Dachshund Hoodie for Women, Cozy Dog Lover Sweatshirt. Pick Your Favorite Color & Shop Now!\nMeet your new dachshund print hoodie for women. You get long sleeves. The fabric is 100% polyester. Pull it on for bed, for slow Sunday mornings, or for a night on the couch with your favorite show. Looking for a gift for dog moms? This one works for birthdays and holidays, and it’s easy to wrap. It works as everyday women’s loungewear too, so it won’t sit in a drawer waiting for a special night. Before you order, grab a tape measure and check the size guide. Sizes can run differently from US brands.",
-  "alt": "Woman wearing dachshund print hoodie",
+  "id": "dachshund-print-hoodie-for-kids",
+  "name": "Dachshund Print Hoodie for Kids",
+  "seoTitle": "Dachshund Hoodie for Kids, Long Sleeve",
+  "metaDescription": "Dachshund hoodie for kids with long sleeves and a cheerful three dachshund print. A sweet gift for young dog lovers.",
+  "hook": "Three little dachshunds for your littlest dog lover.",
+  "description": "This dachshund hoodie for kids has long sleeves, a hood and a print of three sausage dogs with the words Everything Is Better with Dachshunds. It is a cheerful gift for a child who loves dogs. The fabric is 100% polyester. Sizes run from 100 to 160, so check the size guide carefully before you order.",
+  "alt": "Grey hoodie with three dachshunds printed on the back",
   "tags": [
    "dachshund",
    "dog",
-   "pajamas",
-   "sleepwear",
-   "women"
+   "hoodie",
+   "kids"
   ],
   "pet": "dog",
-  "type": "sleepwear",
-  "category": "for-humans/sleepwear",
+  "type": "apparel",
+  "category": "for-humans/apparel",
   "collection": "Everyday",
   "price": 35.67,
   "sale": null,
@@ -779,21 +772,21 @@ const PRODUCTS = [
  {
   "id": "dachshund-print-long-sleeve-sweatshirt-for-women",
   "name": "Dachshund Print Long Sleeve Sweatshirt for Women",
-  "seoTitle": "Dachshund Print Long Sleeve Sweatshirt woman",
-  "metaDescription": "Dachshund Print Long Sleeve Sweatshirt for Women with a o-neck\nA Little Parisian Pup, Cute Dachshund Sweatshirt, Cozy Dog Lover Pullover. Shop Yours!",
-  "hook": "POV: your dachshund isn’t the only cute one on the couch.",
-  "description": "Meet your new dachshund print long sleeve sweatshirt for women. You get long sleeves and a o-neck. The fabric is synthetic fiber. Pull it on for bed, for slow Sunday mornings, or for a night on the couch with your favorite show. Looking for a gift for dog moms? This one works for birthdays and holidays, and it’s easy to wrap.\ndachshund sweater for women, dog lover sweatshirt, cute dog graphic sweatshirt, dachshund mom gift, wiener dog sweatshirt, Parisian dog sweatshirt, coffee lover sweatshirt",
-  "alt": "Woman wearing dachshund print long sleeve sweatshirt",
+  "seoTitle": "Dachshund Sweatshirt for Women, Long Sleeve",
+  "metaDescription": "Dachshund sweatshirt for women with a round neck and a Parisian pup print. A sweet gift for dog moms. Shop yours.",
+  "hook": "A little Parisian pup for your coffee run.",
+  "description": "This dachshund sweatshirt for women features a little Parisian pup in a pink beret and round glasses, holding a cup of coffee. It has long sleeves and a round neck, and pairs easily with black jeans or leggings. A fun present for a dog mom who also loves her coffee. The fabric is synthetic fiber. Check the size guide before you order.",
+  "alt": "Woman wearing a cream sweatshirt with a dachshund in a pink beret holding a cup",
   "tags": [
    "dachshund",
    "dog",
-   "pajamas",
-   "sleepwear",
+   "sweatshirt",
+   "apparel",
    "women"
   ],
   "pet": "dog",
-  "type": "sleepwear",
-  "category": "for-humans/sleepwear",
+  "type": "apparel",
+  "category": "for-humans/apparel",
   "collection": "Everyday",
   "price": 30.16,
   "sale": null,
@@ -849,7 +842,7 @@ const PRODUCTS = [
    "Size",
    "US Size",
    "Shoulder Width",
-   "Bust Size",
+   "Bust (laid flat)",
    "Length",
    "Sleeve Length"
   ],
@@ -908,20 +901,20 @@ const PRODUCTS = [
   "id": "dachshund-slippers-for-women",
   "name": "Dachshund Slippers for Women",
   "seoTitle": "Dachshund Slippers for Women",
-  "metaDescription": "Keep Your Toes Cozy with Dachshund Love! Cute Dachshund Slippers for Women, Plush Fuzzy House Shoes. Grab Your Pair Today!",
-  "hook": "POV: your dachshund isn’t the only cute one on the couch.",
-  "description": "Meet your new dachshund slippers for women. You get a matching top and bottom. \nPull it on for bed, for slow Sunday mornings, or for a night on the couch with your favorite show. Looking for a gift for dog moms? This one works for birthdays and holidays, and it’s easy to wrap. It works as everyday women’s loungewear too, so it won’t sit in a drawer waiting for a special night. Before you order, grab a tape measure and check the size guide. Sizes can run differently from US brands.\ndachshund slippers for women, cute dog slippers, fuzzy house slippers, plush slippers for women, dog lover gifts, wiener dog slippers, cozy indoor slippers, animal print house shoes",
-  "alt": "Woman wearing dachshund slippers",
+  "metaDescription": "Dachshund slippers for women with a soft, fluffy finish. A sweet gift for dog moms. Shop yours.",
+  "hook": "Two little dachshunds, ready to keep your toes warm.",
+  "description": "These dachshund slippers for women have a fluffy white upper with a black and tan sausage dog on each foot. Slip them on for slow mornings, evenings on the couch or a quick trip to the kitchen. They make an easy present for a dog mom or anyone who smiles at a wiener dog. Check the foot length in the size guide before you order.",
+  "alt": "Fluffy white slippers with a black and tan dachshund on each",
   "tags": [
    "dachshund",
    "dog",
-   "pajamas",
-   "sleepwear",
+   "slippers",
+   "footwear",
    "women"
   ],
   "pet": "dog",
-  "type": "sleepwear",
-  "category": "for-humans/sleepwear",
+  "type": "footwear",
+  "category": "for-humans/footwear",
   "collection": "Everyday",
   "price": 21.55,
   "sale": null,
@@ -929,10 +922,10 @@ const PRODUCTS = [
    "Dog"
   ],
   "sizes": [
-   "38",
-   "40",
-   "42",
-   "44"
+   "37-38",
+   "39-40",
+   "41-42",
+   "43-44"
   ],
   "image": "images/dachshund-slippers-for-women-01.jpg",
   "photos": [
@@ -947,7 +940,7 @@ const PRODUCTS = [
    }
   ],
   "guideHead": [
-   "Shoe Size",
+   "Size (EU)",
    "US Shoe Size",
    "Foot Length"
   ],
@@ -977,21 +970,21 @@ const PRODUCTS = [
  {
   "id": "dachshund-print-throw-blanket",
   "name": "Dachshund Print Throw Blanket",
-  "seoTitle": "Dachshund Print Throw Blanket for Women",
-  "metaDescription": "Wrap Yourself in Dachshund Love ! Cute Dachshund Print Flannel Throw Blanket, oft Cozy Dog Lover Blanket for Couch, Bed & Travelling. Dachshund PatternS",
-  "hook": "POV: your dachshund isn’t the only cute one on the couch.",
-  "description": "Bring home a little extra dachshund love! This adorable Dachshund Print Flannel Throw Blanket features playful sausage dog illustrations in warm brown, black, and white tones. Perfect for cozy nights on the couch, relaxing in bed, movie nights, road trips, or addinga fun touch to your home decor. A cute and thoughtful gift for dachshund moms, dog lovers, and anyone who can't get enough of their furry friends. Wrap up in comfort and show off your love for dachshunds. Get yours today!\ndachshund blanket, dachshund throw blanket, dachshund print blanket, cute dog blanket, flannel throw blanket, dog lover blanket, wiener dog blanket, sausage dog blanket, soft cozy throw, decorative couch blanket, lightweight bed blanket, all season throw blanket, dog themed home decor, pet lover gift",
-  "alt": "Woman wearing dachshund print throw blanket",
+  "seoTitle": "Dachshund Throw Blanket, Cozy Flannel",
+  "metaDescription": "Dachshund throw blanket in soft flannel for couch, bed or travel. A sweet gift for dog lovers. Shop yours.",
+  "hook": "Movie night just got a few more dachshunds.",
+  "description": "Bring a little extra dachshund love home with this flannel throw blanket. Playful sausage dogs in warm brown, black and white make it an easy match for your couch or bed. Use it for movie nights, lazy afternoons or road trips. It is a thoughtful gift for dachshund moms and dads, dog lovers and anyone who likes to get cozy. Choose your blanket size before you order.",
+  "alt": "Cream flannel throw blanket with a dachshund print",
   "tags": [
    "dachshund",
    "dog",
-   "pajamas",
-   "sleepwear",
-   "women"
+   "blanket",
+   "home",
+   "gift"
   ],
   "pet": "dog",
-  "type": "sleepwear",
-  "category": "for-humans/sleepwear",
+  "type": "home-living",
+  "category": "home-living",
   "collection": "Everyday",
   "price": 29.69,
   "sale": null,
@@ -999,10 +992,10 @@ const PRODUCTS = [
    "Cream latte"
   ],
   "sizes": [
-   "70x100cm Very Small",
-   "130x150cm",
-   "100x150cm",
-   "150x200cm"
+   "70x100 cm",
+   "100x150 cm",
+   "130x150 cm",
+   "150x200 cm"
   ],
   "image": "images/dachshund-print-throw-blanket-01.jpg",
   "photos": [
@@ -1018,18 +1011,27 @@ const PRODUCTS = [
    "images/dachshund-print-throw-blanket-11.jpg"
   ],
   "guideHead": [
-   "700 x 100 cm"
+   "Size"
   ],
   "sizeGuide": [
    [
-    "130 x 150 cm"
+    "70x100 cm"
    ],
    [
-    "100 x 150 cm"
+    "100x150 cm"
    ],
    [
-    "150 x 200 cm"
+    "130x150 cm"
+   ],
+   [
+    "150x200 cm"
    ]
-  ]
+  ],
+  "sizePrices": {
+   "70x100 cm": 29.69,
+   "100x150 cm": 41,
+   "130x150 cm": 48,
+   "150x200 cm": 71
+  }
  }
 ];
