@@ -775,5 +775,133 @@ const PRODUCTS = [
     "20.08"
    ]
   ]
+ },
+ {
+  "id": "dachshund-print-long-sleeve-sweatshirt-for-women",
+  "name": "Dachshund Print Long Sleeve Sweatshirt for Women",
+  "seoTitle": "Dachshund Print Long Sleeve Sweatshirt woman",
+  "metaDescription": "Dachshund Print Long Sleeve Sweatshirt for Women with a o-neck\nA Little Parisian Pup, Cute Dachshund Sweatshirt, Cozy Dog Lover Pullover. Shop Yours!",
+  "hook": "POV: your dachshund isn’t the only cute one on the couch.",
+  "description": "Meet your new dachshund print long sleeve sweatshirt for women. You get long sleeves and a o-neck. The fabric is synthetic fiber. Pull it on for bed, for slow Sunday mornings, or for a night on the couch with your favorite show. Looking for a gift for dog moms? This one works for birthdays and holidays, and it’s easy to wrap.\ndachshund sweater for women, dog lover sweatshirt, cute dog graphic sweatshirt, dachshund mom gift, wiener dog sweatshirt, Parisian dog sweatshirt, coffee lover sweatshirt",
+  "alt": "Woman wearing dachshund print long sleeve sweatshirt",
+  "tags": [
+   "dachshund",
+   "dog",
+   "pajamas",
+   "sleepwear",
+   "women"
+  ],
+  "pet": "dog",
+  "type": "sleepwear",
+  "category": "for-humans/sleepwear",
+  "collection": "Everyday",
+  "price": 30.16,
+  "sale": null,
+  "colors": [
+   "White",
+   "Black",
+   "Blue",
+   "Grey"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL",
+   "XXXL"
+  ],
+  "image": "images/dachshund-print-long-sleeve-sweatshirt-for-women-01.jpg",
+  "photos": [
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-02.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-03.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-04.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-05.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-06.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-07.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-08.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-09.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-10.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-11.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-12.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-13.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-14.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-15.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-16.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-17.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-18.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-19.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women-20.jpg"
+  ],
+  "colorImages": {
+   "White": "images/dachshund-print-long-sleeve-sweatshirt-for-women-01.jpg",
+   "Black": "images/dachshund-print-long-sleeve-sweatshirt-for-women-02.jpg",
+   "Blue": "images/dachshund-print-long-sleeve-sweatshirt-for-women-03.jpg",
+   "Grey": "images/dachshund-print-long-sleeve-sweatshirt-for-women-06.jpg"
+  },
+  "videos": [
+   {
+    "src": "videos/dachshund-print-long-sleeve-sweatshirt-for-women-video-1.mp4",
+    "poster": "images/dachshund-print-long-sleeve-sweatshirt-for-women-01.jpg"
+   }
+  ],
+  "guideHead": [
+   "Size",
+   "US Size",
+   "Shoulder Width",
+   "Bust Size",
+   "Length",
+   "Sleeve Length"
+  ],
+  "sizeGuide": [
+   [
+    "S",
+    "4",
+    "20.87",
+    "21.26",
+    "25.20",
+    "22.05"
+   ],
+   [
+    "M",
+    "6",
+    "22.05",
+    "22.05",
+    "26.38",
+    "22.44"
+   ],
+   [
+    "L",
+    "08/10",
+    "22.83",
+    "23.23",
+    "27.56",
+    "22.83"
+   ],
+   [
+    "XL",
+    "12",
+    "23.62",
+    "24.41",
+    "28.74",
+    "23.23"
+   ],
+   [
+    "XXL",
+    "14",
+    "24.02",
+    "25.20",
+    "29.53",
+    "23.62"
+   ],
+   [
+    "XXXL",
+    "16",
+    "24.41",
+    "25.98",
+    "30.31",
+    "24.02"
+   ]
+  ]
  }
 ];
