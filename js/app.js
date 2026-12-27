@@ -53,15 +53,22 @@ function productPage() {
   const p = find(new URLSearchParams(location.search).get('id'));
   if (!p) { box.innerHTML = '<p>That product was not found. <a href="shop.html">Browse all products</a>.</p>'; return; }
   document.title = `${p.seoTitle || p.name} | PAW STUDIO`;
-  $('meta[name=description]').content = p.description;
+  $('meta[name=description]').content = p.metaDescription || p.description;
+  const canon = document.querySelector('link[rel=canonical]') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'canonical' }));
+  canon.href = `https://pawstudio.store/product.html?id=${p.id}`;
+  const ld = document.createElement('script'); ld.type = 'application/ld+json';
+  ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description,
+    image: [p.image, ...(p.photos || [])].map(i => 'https://pawstudio.store/' + i), sku: p.id, brand: { '@type': 'Brand', name: 'PAW STUDIO' },
+    offers: { '@type': 'Offer', priceCurrency: 'USD', price: (p.sale ?? p.price).toFixed(2), availability: 'https://schema.org/InStock', url: 'https://pawstudio.store/product.html?id=' + p.id } });
+  if (p.collection) document.head.appendChild(ld);
   const choices = (name, list) => `<fieldset><legend>${name}</legend>${list.map(v => `<label class="chip"><input type="radio" name="${name}" value="${v}" required><span>${v}</span></label>`).join('')}</fieldset>`;
-  const media = `<img src="${p.image}" alt="${p.name}" width="400" height="500">` +
+  const media = `<img src="${p.image}" alt="${p.alt || p.name}" width="400" height="500">` +
     (p.videos || []).map(v => `<video src="${v.src}" poster="${v.poster}" controls playsinline preload="none"></video>`).join('') +
-    (p.photos || []).map(src => `<img src="${src}" alt="${p.name} detail" loading="lazy">`).join('');
+    (p.photos || []).map(src => `<img src="${src}" alt="${p.alt || p.name}, more views" loading="lazy">`).join('');
   const guide = p.sizeGuide ? `<h2>Size guide (inches)</h2><div class="size-wrap"><table class="size-guide"><tr>${(p.guideHead || ['Size','Bust','Shoulder','Top length','Sleeve','Waist','Hips','Pants']).map(h => `<th>${h}</th>`).join('')}</tr>${p.sizeGuide.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div><p>${p.guideNote || 'Asian sizing runs small. We suggest ordering 1–2 sizes up. Measurements may vary by about 1 inch, and colors may look slightly different on screen.'}</p>` : '';
   const models = p.models ? `<p>Style</p><p>${p.models.map(([label,id]) => `<a class="model${id === p.id ? ' active' : ''}" href="product.html?id=${id}">${label}</a>`).join(' ')}</p>` : '';
   box.innerHTML = `${p.videos || p.photos ? `<div class="gallery">${media}</div>` : media}
-    <form><h1>${p.name}</h1>${priceHTML(p)}<p>${p.description}</p>${models}${p.tags ? `<p>Tags: ${p.tags.map(t => `<a href="shop.html?q=${t}">${t}</a>`).join(', ')}</p>` : ''}
+    <form><p><a href="index.html">Home</a> › <a href="shop.html">Shop</a> › <a href="shop.html?cat=${p.category}">${(p.category || '').split('/').pop().replace('-', ' ')}</a></p><h1>${p.name}</h1>${priceHTML(p)}${p.hook ? `<p><strong>${p.hook}</strong></p>` : ''}<p>${p.description}</p>${models}${p.tags ? `<p>Tags: ${p.tags.map(t => `<a href="shop.html?q=${t}">${t}</a>`).join(', ')}</p>` : ''}
     ${choices('Size', p.sizes || SIZES)}${choices('Color', p.colors)}
     <button class="btn">Add to cart</button><p role="status" id="note"></p>${guide}</form>`;
   if (p.colorImages) box.querySelectorAll('input[name=Color]').forEach(r => r.onchange = () => { box.querySelector('img').src = p.colorImages[r.value]; });

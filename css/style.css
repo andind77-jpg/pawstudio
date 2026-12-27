@@ -483,3 +483,6 @@ header .logo::after {
 .model{display:inline-block;padding:.5rem 1rem;border:1px solid #999;border-radius:99px;text-decoration:none}
 .model.active{background:#465548;color:#fff}
 .size-wrap{overflow-x:auto}
+/* Tabel ukuran lebar tidak melebarkan halaman di HP */
+#product>*,#product fieldset{min-width:0}
+.size-wrap{max-width:100%}
