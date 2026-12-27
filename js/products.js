@@ -973,5 +973,63 @@ const PRODUCTS = [
     "10.63"
    ]
   ]
+ },
+ {
+  "id": "dachshund-print-throw-blanket",
+  "name": "Dachshund Print Throw Blanket",
+  "seoTitle": "Dachshund Print Throw Blanket for Women",
+  "metaDescription": "Wrap Yourself in Dachshund Love ! Cute Dachshund Print Flannel Throw Blanket, oft Cozy Dog Lover Blanket for Couch, Bed & Travelling. Dachshund PatternS",
+  "hook": "POV: your dachshund isn’t the only cute one on the couch.",
+  "description": "Bring home a little extra dachshund love! This adorable Dachshund Print Flannel Throw Blanket features playful sausage dog illustrations in warm brown, black, and white tones. Perfect for cozy nights on the couch, relaxing in bed, movie nights, road trips, or addinga fun touch to your home decor. A cute and thoughtful gift for dachshund moms, dog lovers, and anyone who can't get enough of their furry friends. Wrap up in comfort and show off your love for dachshunds. Get yours today!\ndachshund blanket, dachshund throw blanket, dachshund print blanket, cute dog blanket, flannel throw blanket, dog lover blanket, wiener dog blanket, sausage dog blanket, soft cozy throw, decorative couch blanket, lightweight bed blanket, all season throw blanket, dog themed home decor, pet lover gift",
+  "alt": "Woman wearing dachshund print throw blanket",
+  "tags": [
+   "dachshund",
+   "dog",
+   "pajamas",
+   "sleepwear",
+   "women"
+  ],
+  "pet": "dog",
+  "type": "sleepwear",
+  "category": "for-humans/sleepwear",
+  "collection": "Everyday",
+  "price": 29.69,
+  "sale": null,
+  "colors": [
+   "Cream latte"
+  ],
+  "sizes": [
+   "70x100cm Very Small",
+   "130x150cm",
+   "100x150cm",
+   "150x200cm"
+  ],
+  "image": "images/dachshund-print-throw-blanket-01.jpg",
+  "photos": [
+   "images/dachshund-print-throw-blanket-02.jpg",
+   "images/dachshund-print-throw-blanket-03.jpg",
+   "images/dachshund-print-throw-blanket-04.jpg",
+   "images/dachshund-print-throw-blanket-05.jpg",
+   "images/dachshund-print-throw-blanket-06.jpg",
+   "images/dachshund-print-throw-blanket-07.jpg",
+   "images/dachshund-print-throw-blanket-08.jpg",
+   "images/dachshund-print-throw-blanket-09.jpg",
+   "images/dachshund-print-throw-blanket-10.jpg",
+   "images/dachshund-print-throw-blanket-11.jpg"
+  ],
+  "guideHead": [
+   "700 x 100 cm"
+  ],
+  "sizeGuide": [
+   [
+    "130 x 150 cm"
+   ],
+   [
+    "100 x 150 cm"
+   ],
+   [
+    "150 x 200 cm"
+   ]
+  ]
  }
 ];
