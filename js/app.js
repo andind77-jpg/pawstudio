@@ -130,7 +130,16 @@ function categories() {
   const bar = document.createElement('p');
   bar.innerHTML = [`<a href="shop.html">All</a>`, ...groups.map(g => `<a href="shop.html?cat=${g}">${labelOf(g)}</a>`)].join(' · ');
   grid.before(bar);
-  const cat = new URLSearchParams(location.search).get('cat');
+  const params = new URLSearchParams(location.search), cat = params.get('cat');
+  // Halaman Shop tanpa filter: kelompokkan per kategori dengan judul
+  if (!cat && !params.get('q')) {
+    const cards = [...grid.querySelectorAll('.card')];
+    [...new Set(shown.map(p => p.category || 'other'))].sort().forEach(c => {
+      const title = Object.assign(document.createElement('h2'), { textContent: labelOf(c) });
+      title.style.gridColumn = '1 / -1';
+      grid.append(title, ...cards.filter(a => (find(new URL(a.href).searchParams.get('id')).category || 'other') === c));
+    });
+  }
   if (!cat) return;
   const ids = shown.filter(p => inGroup(p, cat)).map(p => p.id);
   grid.querySelectorAll('.card').forEach(a => { if (!ids.includes(new URL(a.href).searchParams.get('id'))) a.remove(); });
