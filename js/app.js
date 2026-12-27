@@ -18,14 +18,7 @@ function saveCart(cart) {
 }
 function updateCount() { $('#count').textContent = getCart().reduce((n,i) => n + i.qty, 0); }
 
-const NAV = [
-  ['shop', 'Shop'],
-  ['mission', 'Our Mission'],
-  ['donation', 'Donation'],
-  ['behind-the-craft', 'Behind the Craft'],
-  ['about', 'Our Story'],
-  ['contact', 'Contact']
-];
+const NAV = [['index','Home'],['shop','Shop All'],['cats','Cats'],['dogs','Dogs'],['sleepwear','Sleepwear'],['lounge-pants','Lounge Pants'],['about','About'],['contact','Contact']];
 function layout() {
   $('header').innerHTML = `<a class="logo" href="index.html">PAW STUDIO</a>
     <button id="menu" aria-expanded="false">Menu</button>
@@ -41,7 +34,7 @@ function layout() {
 function grids() {
   document.querySelectorAll('[data-grid]').forEach(el => {
     const f = el.dataset.grid;
-    const list = PRODUCTS.filter(p => !p.hidden && (f === 'all' || p.pet === f || p.type === f || (f === 'sale' && p.sale)));
+    const list = PRODUCTS.filter(p => f === 'all' || p.pet === f || p.type === f || (f === 'sale' && p.sale));
     el.innerHTML = list.map(p => `<a class="card" href="product.html?id=${p.id}">
       <img src="${p.image}" alt="${p.name}" loading="lazy" width="400" height="500">
       <h3>${p.name}</h3>${priceHTML(p)}</a>`).join('');
@@ -55,16 +48,10 @@ function productPage() {
   document.title = `${p.name} | PAW STUDIO`;
   $('meta[name=description]').content = p.description;
   const choices = (name, list) => `<fieldset><legend>${name}</legend>${list.map(v => `<label class="chip"><input type="radio" name="${name}" value="${v}" required><span>${v}</span></label>`).join('')}</fieldset>`;
-  const media = `<img src="${p.image}" alt="${p.name}" width="400" height="500">` +
-    (p.videos || []).map(v => `<video src="${v.src}" poster="${v.poster}" controls playsinline preload="none"></video>`).join('') +
-    (p.photos || []).map(src => `<img src="${src}" alt="${p.name} detail" loading="lazy">`).join('');
-  const guide = p.sizeGuide ? `<h2>Size guide (inches)</h2><div class="size-wrap"><table class="size-guide"><tr>${(p.guideHead || ['Size','Bust','Shoulder','Top length','Sleeve','Waist','Hips','Pants']).map(h => `<th>${h}</th>`).join('')}</tr>${p.sizeGuide.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div><p>${p.guideNote || 'Asian sizing runs small. We suggest ordering 1–2 sizes up. Measurements may vary by about 1 inch, and colors may look slightly different on screen.'}</p>` : '';
-  const models = p.models ? `<p>Style</p><p>${p.models.map(([label,id]) => `<a class="model${id === p.id ? ' active' : ''}" href="product.html?id=${id}">${label}</a>`).join(' ')}</p>` : '';
-  box.innerHTML = `${p.videos || p.photos ? `<div class="gallery">${media}</div>` : media}
-    <form><h1>${p.name}</h1>${priceHTML(p)}<p>${p.description}</p>${models}
-    ${choices('Size', p.sizes || SIZES)}${choices('Color', p.colors)}
-    <button class="btn">Add to cart</button><p role="status" id="note"></p>${guide}</form>`;
-  if (p.colorImages) box.querySelectorAll('input[name=Color]').forEach(r => r.onchange = () => { box.querySelector('img').src = p.colorImages[r.value]; });
+  box.innerHTML = `<img src="${p.image}" alt="${p.name}" width="400" height="500">
+    <form><h1>${p.name}</h1>${priceHTML(p)}<p>${p.description}</p>
+    ${choices('Size', SIZES)}${choices('Color', p.colors)}
+    <button class="btn">Add to cart</button><p role="status" id="note"></p></form>`;
   box.querySelector('form').onsubmit = e => {
     e.preventDefault();
     const d = new FormData(e.target), size = d.get('Size'), color = d.get('Color');
@@ -96,100 +83,11 @@ function cartPage() {
 
 layout(); grids(); productPage(); cartPage();
 
-// PAYPAL CHECKOUT
+// PAYPAL (later): send {items: getCart(), shipping address} to a Netlify Function.
+// The function recalculates prices, creates and captures the order using secrets
+// stored in Netlify environment variables. Never trust totals sent by the browser.
 const form = $('#checkout');
-const note = $('#checkout-note');
-
-async function postFunction(name, data) {
- const res = await fetch(`/api/${name}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data)
-  });
-
-  const result = await res.json();
-
-  if (!res.ok) {
-    throw new Error(result.error || 'Something went wrong.');
-  }
-
-  return result;
-}
-
-// Handle return from PayPal
-const params = new URLSearchParams(location.search);
-const paypalToken = params.get('token');
-
-if (params.get('paypal') === 'cancel') {
-  if (note) note.textContent = 'Payment was cancelled. Your cart is still saved.';
-}
-
-if (paypalToken) {
-  if (note) note.textContent = 'Verifying your PayPal payment...';
-
-  postFunction('capture-order', { orderId: paypalToken })
-    .then(result => {
-      if (!result.success || result.status !== 'COMPLETED') {
-        throw new Error('Payment could not be verified.');
-      }
-
-      saveCart([]);
-      location.href = 'thanks.html';
-    })
-    .catch(error => {
-      if (note) {
-        note.textContent = error.message +
-          ' Please contact us before trying to pay again.';
-      }
-    });
-}
-
-// Start checkout
-if (form) {
-  form.onsubmit = async e => {
-    e.preventDefault();
-
-    const button = form.querySelector('button[type="submit"], button:not([type])');
-    const originalText = button ? button.textContent : '';
-
-    try {
-      if (button) {
-        button.disabled = true;
-        button.textContent = 'Connecting to PayPal...';
-      }
-
-      note.textContent = 'Creating your order...';
-
-      const data = new FormData(form);
-
-      const shipping = {
-        name: data.get('name'),
-        email: data.get('email'),
-        address: data.get('address'),
-        city: data.get('city'),
-        state: data.get('state'),
-        zip: data.get('zip')
-      };
-
-      const result = await postFunction('create-order', {
-        items: getCart(),
-        shipping
-      });
-
-      if (!result.approvalUrl) {
-        throw new Error('PayPal approval link was not received.');
-      }
-
-      location.href = result.approvalUrl;
-
-    } catch (error) {
-      note.textContent = error.message;
-
-      if (button) {
-        button.disabled = false;
-        button.textContent = originalText;
-      }
-    }
-  };
-}
-
+if (form) form.onsubmit = e => {
+  e.preventDefault();
+  $('#checkout-note').textContent = 'Online payment is not open yet. No order was placed, you were not charged, and your details were not sent.';
+};
