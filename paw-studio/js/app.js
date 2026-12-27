@@ -1,0 +1,93 @@
+const SHIPPING = 9.99, KEY = 'pawstudio-cart';
+const $ = s => document.querySelector(s);
+const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
+const find = id => PRODUCTS.find(p => p.id === id);
+const priceOf = p => p.sale ?? p.price;
+const priceHTML = p => p.sale ? `<span class="price">${money(p.sale)} <s>${money(p.price)}</s></span>` : `<span class="price">${money(p.price)}</span>`;
+
+// Cart stores only id, size, color and quantity. Prices always come from products.js.
+let memory = [];
+function getCart() {
+  try { memory = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
+  return memory.filter(i => find(i.id) && i.qty > 0);
+}
+function saveCart(cart) {
+  memory = cart;
+  try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch {}
+  updateCount();
+}
+function updateCount() { $('#count').textContent = getCart().reduce((n,i) => n + i.qty, 0); }
+
+const NAV = [['index','Home'],['shop','Shop All'],['cats','Cats'],['dogs','Dogs'],['sleepwear','Sleepwear'],['lounge-pants','Lounge Pants'],['about','About'],['contact','Contact']];
+function layout() {
+  $('header').innerHTML = `<a class="logo" href="index.html">PAW STUDIO</a>
+    <button id="menu" aria-expanded="false">Menu</button>
+    <nav>${NAV.map(([f,t]) => `<a href="${f}.html">${t}</a>`).join('')}</nav>
+    <a class="bag" href="cart.html">Cart (<span id="count">0</span>)</a>`;
+  $('footer').innerHTML = `<div><strong class="logo">PAW STUDIO</strong><p>Comfort With Character.</p></div>
+    <p><a href="shipping.html">Shipping & Returns</a><br><a href="contact.html">Contact Us</a><br>© ${new Date().getFullYear()} PAW STUDIO</p>`;
+  $('#menu').onclick = e => e.target.setAttribute('aria-expanded', $('nav').classList.toggle('open'));
+  updateCount();
+}
+
+// Any element like <div data-grid="cat"> gets filled with matching products.
+function grids() {
+  document.querySelectorAll('[data-grid]').forEach(el => {
+    const f = el.dataset.grid;
+    const list = PRODUCTS.filter(p => f === 'all' || p.pet === f || p.type === f || (f === 'sale' && p.sale));
+    el.innerHTML = list.map(p => `<a class="card" href="product.html?id=${p.id}">
+      <img src="${p.image}" alt="${p.name}" loading="lazy" width="400" height="500">
+      <h3>${p.name}</h3>${priceHTML(p)}</a>`).join('');
+  });
+}
+
+function productPage() {
+  const box = $('#product'); if (!box) return;
+  const p = find(new URLSearchParams(location.search).get('id'));
+  if (!p) { box.innerHTML = '<p>That product was not found. <a href="shop.html">Browse all products</a>.</p>'; return; }
+  document.title = `${p.name} | PAW STUDIO`;
+  $('meta[name=description]').content = p.description;
+  const choices = (name, list) => `<fieldset><legend>${name}</legend>${list.map(v => `<label class="chip"><input type="radio" name="${name}" value="${v}" required><span>${v}</span></label>`).join('')}</fieldset>`;
+  box.innerHTML = `<img src="${p.image}" alt="${p.name}" width="400" height="500">
+    <form><h1>${p.name}</h1>${priceHTML(p)}<p>${p.description}</p>
+    ${choices('Size', SIZES)}${choices('Color', p.colors)}
+    <button class="btn">Add to cart</button><p role="status" id="note"></p></form>`;
+  box.querySelector('form').onsubmit = e => {
+    e.preventDefault();
+    const d = new FormData(e.target), size = d.get('Size'), color = d.get('Color');
+    const cart = getCart(), item = cart.find(i => i.id === p.id && i.size === size && i.color === color);
+    if (item) item.qty = Math.min(item.qty + 1, 10); else cart.push({id:p.id, size, color, qty:1});
+    saveCart(cart);
+    $('#note').innerHTML = 'Added to cart. <a href="cart.html">View cart</a>';
+  };
+}
+
+function cartPage() {
+  const box = $('#cart'); if (!box) return;
+  const cart = getCart();
+  $('#checkout').hidden = !cart.length;
+  if (!cart.length) { box.innerHTML = '<p>Your cart is empty. <a href="shop.html">Find your pajamas</a>.</p>'; return; }
+  const sub = cart.reduce((s,i) => s + priceOf(find(i.id)) * i.qty, 0);
+  box.innerHTML = cart.map((i,n) => { const p = find(i.id); return `<div class="line">
+    <img src="${p.image}" alt="" width="80" height="100">
+    <div><strong>${p.name}</strong><br><span class="variant"></span><br>${money(priceOf(p))}</div>
+    <input type="number" min="1" max="10" value="${i.qty}" data-n="${n}" aria-label="Quantity of ${p.name}">
+    <button class="link" data-remove="${n}">Remove</button></div>`; }).join('') +
+    `<p class="totals">Subtotal: ${money(sub)}<br>US shipping: ${money(SHIPPING)}<br><strong>Estimated total: ${money(sub + SHIPPING)}</strong></p>`;
+  box.querySelectorAll('.variant').forEach((el,n) => el.textContent = `${cart[n].size} / ${cart[n].color}`);
+  box.querySelectorAll('[data-n]').forEach(el => el.onchange = () => {
+    cart[el.dataset.n].qty = Math.max(1, Math.min(10, Math.floor(+el.value) || 1)); saveCart(cart); cartPage();
+  });
+  box.querySelectorAll('[data-remove]').forEach(el => el.onclick = () => { cart.splice(el.dataset.remove,1); saveCart(cart); cartPage(); });
+}
+
+layout(); grids(); productPage(); cartPage();
+
+// PAYPAL (later): send {items: getCart(), shipping address} to a Netlify Function.
+// The function recalculates prices, creates and captures the order using secrets
+// stored in Netlify environment variables. Never trust totals sent by the browser.
+const form = $('#checkout');
+if (form) form.onsubmit = e => {
+  e.preventDefault();
+  $('#checkout-note').textContent = 'Online payment is not open yet. No order was placed, you were not charged, and your details were not sent.';
+};
