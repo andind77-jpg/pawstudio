@@ -1,21 +1,14 @@
 
-const PRODUCTS = {
-  'midnight-whiskers': { name: 'Midnight Whiskers Pajama Set', price: 36 },
-  'nap-club': { name: 'Cat Nap Club Sleep Shirt', price: 32 },
-  'purr-lounge': { name: 'Purr Print Lounge Pants', price: 28 },
-  'calico-pants': { name: 'Calico Corner Wide Pants', price: 36 },
-  'good-dog': { name: 'Good Dog Pajama Set', price: 44 },
-  'puppy-dream': { name: 'Puppy Dream Nightgown', price: 30 },
-  'walkies-pants': { name: 'Sunday Walkies Lounge Pants', price: 34 },
-  'dachshund-pants': { name: 'Long Dog Lounge Pants', price: 29 },
-  'cat-embroidered-pajama-set-women': { name: 'Funny Cat Embroidered Pajama Set', price: 27.45 },
-  'floral-heart-ruffle-pajama-set-women': { name: 'Love Floral Heart Pajama Set', price: 27.45 },
-  'dachshund-polka-dot-short-pajama-set-women': { name: 'Dachshund Polka Dot Short Pajama Set', price: 33.87 }
-};
-
 const SHIPPING = 9.99;
-const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL'];
-const COLORS = ['Cocoa', 'Blush', 'Ivory', 'Oat', 'White', 'Dusty Pink', 'Pink', 'Pink Cream', 'Dark Pink'];
+const DEFAULT_SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL'];
+
+// Prices, sizes and colors come from the same file the website uses.
+async function loadProducts(request, env) {
+  const res = await env.ASSETS.fetch(new URL('/js/products.js', request.url));
+  const match = (await res.text()).match(/const PRODUCTS = (\[[\s\S]*\]);/);
+  if (!res.ok || !match) throw new Error('Product list could not be loaded.');
+  return new Map(JSON.parse(match[1]).map(p => [p.id, p]));
+}
 
 const PAYPAL_API = 'https://api-m.paypal.com';
 
@@ -126,11 +119,13 @@ export async function onRequestPost({ request, env }) {
       return response({ error: 'Invalid US ZIP code.' }, 400);
     }
 
+    const products = await loadProducts(request, env);
+
     let subtotal = 0;
     const paypalItems = [];
 
     for (const item of items) {
-      const product = PRODUCTS[item.id];
+      const product = products.get(item.id);
       const qty = Number(item.qty);
 
       if (
@@ -138,13 +133,14 @@ export async function onRequestPost({ request, env }) {
         !Number.isInteger(qty) ||
         qty < 1 ||
         qty > 10 ||
-        !SIZES.includes(item.size) ||
-        !COLORS.includes(item.color)
+        !(product.sizes || DEFAULT_SIZES).includes(item.size) ||
+        !product.colors.includes(item.color)
       ) {
         return response({ error: 'Invalid cart item.' }, 400);
       }
 
-      subtotal += product.price * qty;
+      const price = product.sale ?? product.price;
+      subtotal += price * qty;
 
       paypalItems.push({
         name: `${product.name} - ${item.size} - ${item.color}`,
@@ -153,7 +149,7 @@ export async function onRequestPost({ request, env }) {
         category: 'PHYSICAL_GOODS',
         unit_amount: {
           currency_code: 'USD',
-          value: product.price.toFixed(2)
+          value: price.toFixed(2)
         }
       });
     }
