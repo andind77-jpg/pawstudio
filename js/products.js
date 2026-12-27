@@ -903,5 +903,75 @@ const PRODUCTS = [
     "24.02"
    ]
   ]
+ },
+ {
+  "id": "dachshund-slippers-for-women",
+  "name": "Dachshund Slippers for Women",
+  "seoTitle": "Dachshund Slippers for Women",
+  "metaDescription": "Keep Your Toes Cozy with Dachshund Love! Cute Dachshund Slippers for Women, Plush Fuzzy House Shoes. Grab Your Pair Today!",
+  "hook": "POV: your dachshund isn’t the only cute one on the couch.",
+  "description": "Meet your new dachshund slippers for women. You get a matching top and bottom. \nPull it on for bed, for slow Sunday mornings, or for a night on the couch with your favorite show. Looking for a gift for dog moms? This one works for birthdays and holidays, and it’s easy to wrap. It works as everyday women’s loungewear too, so it won’t sit in a drawer waiting for a special night. Before you order, grab a tape measure and check the size guide. Sizes can run differently from US brands.\ndachshund slippers for women, cute dog slippers, fuzzy house slippers, plush slippers for women, dog lover gifts, wiener dog slippers, cozy indoor slippers, animal print house shoes",
+  "alt": "Woman wearing dachshund slippers",
+  "tags": [
+   "dachshund",
+   "dog",
+   "pajamas",
+   "sleepwear",
+   "women"
+  ],
+  "pet": "dog",
+  "type": "sleepwear",
+  "category": "for-humans/sleepwear",
+  "collection": "Everyday",
+  "price": 21.55,
+  "sale": null,
+  "colors": [
+   "Dog"
+  ],
+  "sizes": [
+   "38",
+   "40",
+   "42",
+   "44"
+  ],
+  "image": "images/dachshund-slippers-for-women-01.jpg",
+  "photos": [
+   "images/dachshund-slippers-for-women-02.jpg",
+   "images/dachshund-slippers-for-women-03.jpg",
+   "images/dachshund-slippers-for-women-04.jpg"
+  ],
+  "videos": [
+   {
+    "src": "videos/dachshund-slippers-for-women-video-1.mp4",
+    "poster": "images/dachshund-slippers-for-women-01.jpg"
+   }
+  ],
+  "guideHead": [
+   "Shoe Size",
+   "US Shoe Size",
+   "Foot Length"
+  ],
+  "sizeGuide": [
+   [
+    "37-38",
+    "6.5",
+    "9.45"
+   ],
+   [
+    "39-40",
+    "7.5",
+    "9.84"
+   ],
+   [
+    "41-42",
+    "9",
+    "10.24"
+   ],
+   [
+    "43-44",
+    "10",
+    "10.63"
+   ]
+  ]
  }
 ];
