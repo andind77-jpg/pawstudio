@@ -387,5 +387,128 @@ const PRODUCTS = [
   "hook": "For the proud dachshund mom who never wants to take her puppy print off.",
   "metaDescription": "Dachshund pajama set for women: short sleeve top and shorts in a playful wiener dog print. A sweet gift for dog moms.",
   "alt": "Woman wearing a short sleeve dachshund print pajama set with shorts"
+ },
+ {
+  "id": "dachshund-short-sleeve-pajamas-for-women",
+  "name": "Dachshund Short Sleeve Pajamas for Women",
+  "seoTitle": "Dachshund Short Sleeve Pajamas for Women",
+  "metaDescription": "Dachshund Short Sleeve Pajamas for Women with two sets, cartoon. A sweet gift for dog moms. Shop yours.\nLabrador, Husky, Yorkie, Cihuahua, Pug, sleepwear",
+  "hook": "POV: your dachshund isn’t the only cute one on the couch.",
+  "description": "Meet your new dachshund short sleeve pajamas for women. You get short sleeves, a round neck and matching shorts. Look closely and you’ll find two sets, cartoon. The fabric is 95% cotton 5% spandex. Pull it on for bed, for slow Sunday mornings, or for a night on the couch with your favorite show. Looking for a gift for dog moms? This one works for birthdays and holidays, and it’s easy to wrap. It works as everyday women’s loungewear too, so it won’t sit in a drawer waiting for a special night. Before you order, grab a tape measure and check the size guide. Sizes can run differently from US brands.\nAvailable on Others Motif are : Labrador, Yorkie, Husky, Cihuahua, Pug's Mama",
+  "alt": "Woman wearing dachshund short sleeve pajamas",
+  "tags": [
+   "dachshund",
+   "dog",
+   "pajamas",
+   "sleepwear",
+   "women",
+   "Labrador",
+   "Yorkie",
+   "Husky",
+   "Cihuahua",
+   "Pug"
+  ],
+  "pet": "dog",
+  "type": "sleepwear",
+  "category": "for-humans/sleepwear",
+  "collection": "Everyday",
+  "price": 33,
+  "sale": null,
+  "colors": [
+   "Black Labrador Set",
+   "Yorkie Set",
+   "Husky Set",
+   "Yellow Labrador Set",
+   "Chocolate Lab Set",
+   "Chihuahua Set",
+   "Pug Set",
+   "Xmas Dachshund Set"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "image": "images/dachshund-short-sleeve-pajamas-for-women-01.jpg",
+  "photos": [
+   "images/dachshund-short-sleeve-pajamas-for-women-02.jpg",
+   "images/dachshund-short-sleeve-pajamas-for-women-03.jpg",
+   "images/dachshund-short-sleeve-pajamas-for-women-04.jpg",
+   "images/dachshund-short-sleeve-pajamas-for-women-05.jpg",
+   "images/dachshund-short-sleeve-pajamas-for-women-06.jpg",
+   "images/dachshund-short-sleeve-pajamas-for-women-07.jpg",
+   "images/dachshund-short-sleeve-pajamas-for-women-08.jpg",
+   "images/dachshund-short-sleeve-pajamas-for-women-09.jpg",
+   "images/dachshund-short-sleeve-pajamas-for-women-10.jpg",
+   "images/dachshund-short-sleeve-pajamas-for-women-11.jpg"
+  ],
+  "colorImages": {
+   "Black Labrador Set": "images/dachshund-short-sleeve-pajamas-for-women-01.jpg",
+   "Yorkie Set": "images/dachshund-short-sleeve-pajamas-for-women-04.jpg",
+   "Husky Set": "images/dachshund-short-sleeve-pajamas-for-women-05.jpg",
+   "Yellow Labrador Set": "images/dachshund-short-sleeve-pajamas-for-women-06.jpg",
+   "Chocolate Lab Set": "images/dachshund-short-sleeve-pajamas-for-women-07.jpg",
+   "Chihuahua Set": "images/dachshund-short-sleeve-pajamas-for-women-08.jpg",
+   "Pug Set": "images/dachshund-short-sleeve-pajamas-for-women-09.jpg",
+   "Xmas Dachshund Set": "images/dachshund-short-sleeve-pajamas-for-women-10.jpg"
+  },
+  "guideHead": [
+   "Size",
+   "Chest Width",
+   "Waist Width",
+   "Waist Relaxed",
+   "Hip Width",
+   "Length",
+   "Pant Length"
+  ],
+  "sizeGuide": [
+   [
+    "S",
+    "40.16",
+    "29.53",
+    "33.46",
+    "40.16",
+    "19.29",
+    "11.02"
+   ],
+   [
+    "M",
+    "42.13",
+    "31.10",
+    "35.04",
+    "42.13",
+    "19.69",
+    "11.42"
+   ],
+   [
+    "L",
+    "44.09",
+    "33.07",
+    "37.01",
+    "44.09",
+    "20.08",
+    "11.81"
+   ],
+   [
+    "XL",
+    "46.06",
+    "35.83",
+    "39.76",
+    "46.85",
+    "20.47",
+    "12.20"
+   ],
+   [
+    "XXL",
+    "48.03",
+    "38.98",
+    "42.91",
+    "50.00",
+    "20.87",
+    "12.60"
+   ]
+  ]
  }
 ];
