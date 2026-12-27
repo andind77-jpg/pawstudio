@@ -589,5 +589,79 @@ const PRODUCTS = [
    "60936": "images/dachshund-print-t-shirt-for-women-02.jpg",
    "91962": "images/dachshund-print-t-shirt-for-women-08.jpg"
   }
+ },
+ {
+  "id": "dog-pajama-set-for-women-cute-puppy-short-pajama",
+  "name": "Dog Pajama Set for Women, cute puppy short pajama",
+  "seoTitle": "Dog Pajama Set for Women with Shorts",
+  "metaDescription": "Dog Pajama Set for Women with matching shorts. Puppy Print Short Pajama, A sweet gift for dog moms. Shop yours.",
+  "hook": "POV: your dog isn’t the only cute one on the couch.",
+  "description": "Cute Dog Print Pajama Set for Women – Soft, Comfy Short Summer PJs. Shop Your New Favorite Sleepwear!\n***\nMeet your new dog pajama set for women. You get short sleeves, a round neck and matching shorts. The fabric is 95% polyester, 5% spandex. Pull it on for bed, for slow Sunday mornings, or for a night on the couch with your favorite show. Looking for a gift for dog moms? This one works for birthdays and holidays, and it’s easy to wrap. It works as everyday women’s loungewear too, so it won’t sit in a drawer waiting for a special night. Before you order, grab a tape measure and check the size guide. Sizes can run differently from US brands.",
+  "alt": "Puppy short pajama for women",
+  "tags": [
+   "dog",
+   "pajamas",
+   "sleepwear",
+   "women",
+   "dachshund cartoon",
+   "short pants",
+   "puppy",
+   "whimsical dog"
+  ],
+  "pet": "dog",
+  "type": "sleepwear",
+  "category": "for-humans/sleepwear",
+  "collection": "Everyday",
+  "price": 32.37,
+  "sale": null,
+  "colors": [
+   "Ivory"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "image": "images/dog-pajama-set-for-women-cute-puppy-short-pajama-01.jpg",
+  "photos": [
+   "images/dog-pajama-set-for-women-cute-puppy-short-pajama-02.jpg",
+   "images/dog-pajama-set-for-women-cute-puppy-short-pajama-03.jpg"
+  ],
+  "colorImages": {
+   "Ivory": "images/dog-pajama-set-for-women-cute-puppy-short-pajama-01.jpg"
+  },
+  "guideHead": [
+   "Size",
+   "US Size",
+   "Bust Size",
+   "Length"
+  ],
+  "sizeGuide": [
+   [
+    "S",
+    "4",
+    "32.28",
+    "22.05"
+   ],
+   [
+    "M",
+    "6",
+    "33.86",
+    "22.44"
+   ],
+   [
+    "L",
+    "8",
+    "36.22",
+    "22.83"
+   ],
+   [
+    "XL",
+    "10",
+    "38.58",
+    "23.23"
+   ]
+  ]
  }
 ];
