@@ -663,5 +663,117 @@ const PRODUCTS = [
     "23.23"
    ]
   ]
+ },
+ {
+  "id": "dachshund-print-hoodie-for-women",
+  "name": "Dachshund Print Hoodie for Women",
+  "seoTitle": "Dachshund Print Hoodie for Women",
+  "metaDescription": "Dachshund Print Hoodie for Women with long sleeves. A sweet gift for dog moms. Shop yours.",
+  "hook": "Happiness Comes in a Long Little Package",
+  "description": "Everything Is Better with Dachshunds! Cute Dachshund Hoodie for Women, Cozy Dog Lover Sweatshirt. Pick Your Favorite Color & Shop Now!\nMeet your new dachshund print hoodie for women. You get long sleeves. The fabric is 100% polyester. Pull it on for bed, for slow Sunday mornings, or for a night on the couch with your favorite show. Looking for a gift for dog moms? This one works for birthdays and holidays, and it’s easy to wrap. It works as everyday women’s loungewear too, so it won’t sit in a drawer waiting for a special night. Before you order, grab a tape measure and check the size guide. Sizes can run differently from US brands.",
+  "alt": "Woman wearing dachshund print hoodie",
+  "tags": [
+   "dachshund",
+   "dog",
+   "pajamas",
+   "sleepwear",
+   "women"
+  ],
+  "pet": "dog",
+  "type": "sleepwear",
+  "category": "for-humans/sleepwear",
+  "collection": "Everyday",
+  "price": 35.67,
+  "sale": null,
+  "colors": [
+   "Grey",
+   "Black",
+   "Pink",
+   "Red"
+  ],
+  "sizes": [
+   "100",
+   "110",
+   "120",
+   "130",
+   "140",
+   "150",
+   "160"
+  ],
+  "image": "images/dachshund-print-hoodie-for-women-01.jpg",
+  "photos": [
+   "images/dachshund-print-hoodie-for-women-02.jpg",
+   "images/dachshund-print-hoodie-for-women-03.jpg",
+   "images/dachshund-print-hoodie-for-women-04.jpg",
+   "images/dachshund-print-hoodie-for-women-05.jpg",
+   "images/dachshund-print-hoodie-for-women-06.jpg",
+   "images/dachshund-print-hoodie-for-women-07.jpg",
+   "images/dachshund-print-hoodie-for-women-08.jpg",
+   "images/dachshund-print-hoodie-for-women-09.jpg"
+  ],
+  "colorImages": {
+   "Grey": "images/dachshund-print-hoodie-for-women-01.jpg",
+   "Black": "images/dachshund-print-hoodie-for-women-02.jpg",
+   "Pink": "images/dachshund-print-hoodie-for-women-03.jpg",
+   "Red": "images/dachshund-print-hoodie-for-women-04.jpg"
+  },
+  "guideHead": [
+   "Size",
+   "Bust",
+   "Length",
+   "Shoulder",
+   "Sleeve Length"
+  ],
+  "sizeGuide": [
+   [
+    "100",
+    "23.62",
+    "16.54",
+    "11.02",
+    "15.35"
+   ],
+   [
+    "110",
+    "25.98",
+    "17.72",
+    "11.81",
+    "16.14"
+   ],
+   [
+    "120",
+    "28.35",
+    "18.90",
+    "12.60",
+    "16.93"
+   ],
+   [
+    "130",
+    "30.71",
+    "20.08",
+    "13.39",
+    "18.11"
+   ],
+   [
+    "140",
+    "33.07",
+    "21.26",
+    "14.17",
+    "18.50"
+   ],
+   [
+    "150",
+    "35.43",
+    "22.44",
+    "14.96",
+    "19.29"
+   ],
+   [
+    "160",
+    "37.80",
+    "23.62",
+    "15.75",
+    "20.08"
+   ]
+  ]
  }
 ];
