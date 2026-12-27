@@ -510,5 +510,84 @@ const PRODUCTS = [
     "12.60"
    ]
   ]
+ },
+ {
+  "id": "dachshund-print-t-shirt-for-women",
+  "name": "Dachshund Print T Shirt for Women",
+  "seoTitle": "Dachshund Print T Shirt for Women",
+  "metaDescription": "Dachshund Print T Shirt for Women with cartoon, flower, whimsical, animation. A sweet gift for dog moms. Shop yours.",
+  "hook": "POV: your dachshund isn’t the only cute one on the couch.",
+  "description": "Meet your new dachshund print t shirt for women. You get long sleeves and a o-neck. Look closely and you’ll find cartoon, flower, whimsical, animation. The fabric is polyester. Pull it on for bed, for slow Sunday mornings, or for a night on the couch with your favorite show. Looking for a gift for dog moms? This one works for birthdays and holidays, and it’s easy to wrap. It works as everyday women’s loungewear too, so it won’t sit in a drawer waiting for a special night. Before you order, grab a tape measure and check the size guide. Sizes can run differently from US brands.",
+  "alt": "Woman wearing dachshund print t shirt",
+  "tags": [
+   "dachshund",
+   "dog",
+   "pajamas",
+   "sleepwear",
+   "women",
+   "tshirt",
+   "dog lovers",
+   "cartoon",
+   "dog mama tshirt"
+  ],
+  "pet": "dog",
+  "type": "sleepwear",
+  "category": "for-humans/sleepwear",
+  "collection": "Everyday",
+  "price": 20.78,
+  "sale": null,
+  "colors": [
+   "60936",
+   "60927",
+   "91962",
+   "60935",
+   "60934",
+   "60933",
+   "60932",
+   "60931",
+   "60930",
+   "60929",
+   "60928",
+   "60926",
+   "60925"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL",
+   "XXL"
+  ],
+  "image": "images/dachshund-print-t-shirt-for-women-01.jpg",
+  "photos": [
+   "images/dachshund-print-t-shirt-for-women-02.jpg",
+   "images/dachshund-print-t-shirt-for-women-03.jpg",
+   "images/dachshund-print-t-shirt-for-women-04.jpg",
+   "images/dachshund-print-t-shirt-for-women-05.jpg",
+   "images/dachshund-print-t-shirt-for-women-06.jpg",
+   "images/dachshund-print-t-shirt-for-women-07.jpg",
+   "images/dachshund-print-t-shirt-for-women-08.jpg",
+   "images/dachshund-print-t-shirt-for-women-09.jpg",
+   "images/dachshund-print-t-shirt-for-women-10.jpg",
+   "images/dachshund-print-t-shirt-for-women-11.jpg",
+   "images/dachshund-print-t-shirt-for-women-12.jpg",
+   "images/dachshund-print-t-shirt-for-women-13.jpg",
+   "images/dachshund-print-t-shirt-for-women-14.jpg"
+  ],
+  "colorImages": {
+   "60925": "images/dachshund-print-t-shirt-for-women-01.jpg",
+   "60926": "images/dachshund-print-t-shirt-for-women-14.jpg",
+   "60927": "images/dachshund-print-t-shirt-for-women-07.jpg",
+   "60928": "images/dachshund-print-t-shirt-for-women-13.jpg",
+   "60929": "images/dachshund-print-t-shirt-for-women-12.jpg",
+   "60930": "images/dachshund-print-t-shirt-for-women-11.jpg",
+   "60931": "images/dachshund-print-t-shirt-for-women-10.jpg",
+   "60932": "images/dachshund-print-t-shirt-for-women-09.jpg",
+   "60933": "images/dachshund-print-t-shirt-for-women-05.jpg",
+   "60934": "images/dachshund-print-t-shirt-for-women-04.jpg",
+   "60935": "images/dachshund-print-t-shirt-for-women-03.jpg",
+   "60936": "images/dachshund-print-t-shirt-for-women-02.jpg",
+   "91962": "images/dachshund-print-t-shirt-for-women-08.jpg"
+  }
  }
 ];
