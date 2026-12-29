@@ -196,10 +196,13 @@ function carousel() {
   let pause = 0;
   const hold = () => pause = Date.now() + 5000;
   ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'focusin'].forEach(n => el.addEventListener(n, hold, { passive: true }));
+  let dir = 1;
   setInterval(() => {
     if (Date.now() < pause || !el.firstElementChild) return;
-    const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 5;
-    el.scrollTo({ left: end ? 0 : el.scrollLeft + el.firstElementChild.offsetWidth + 16, behavior: 'smooth' });
+    // Slide to the right, then back to the left.
+    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 5) dir = -1;
+    else if (el.scrollLeft <= 5) dir = 1;
+    el.scrollBy({ left: dir * (el.firstElementChild.offsetWidth + 16), behavior: 'smooth' });
   }, 3000);
 }
 
