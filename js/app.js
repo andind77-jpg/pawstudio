@@ -40,7 +40,7 @@ function layout() {
     <nav>${NAV.map(([f,t]) => `<a href="${f}.html">${t}</a>`).join('')}</nav>
     <a class="bag" href="cart.html">Cart (<span id="count">0</span>)</a>`;
   $('footer').innerHTML = `<div><strong class="logo">PAW STUDIO</strong><p>Comfort With Character.</p></div>
-    <p><a href="/blog">Blog</a><br><a href="/shipping">Shipping & Returns</a><br><a href="/privacy">Privacy Policy</a><br><a href="/terms">Terms of Service</a><br><a href="/disclaimer">Disclaimer</a><br><a href="/contact">Contact Us</a><br>© ${new Date().getFullYear()} PAW STUDIO</p>`;
+    <p class="foot-links"><a href="/blog">Blog</a> <a href="/shipping">Shipping & Returns</a> <a href="/privacy">Privacy Policy</a> <a href="/terms">Terms of Service</a> <a href="/disclaimer">Disclaimer</a> <a href="/contact">Contact Us</a> <span>© ${new Date().getFullYear()} PAW STUDIO</span></p>`;
   $('#menu').onclick = e => e.target.setAttribute('aria-expanded', $('nav').classList.toggle('open'));
   updateCount();
 }
@@ -49,7 +49,7 @@ function layout() {
 function grids() {
   document.querySelectorAll('[data-grid]').forEach(el => {
     const f = el.dataset.grid;
-    const list = f === 'latest' ? PRODUCTS.filter(p => !p.hidden).slice(-8).reverse() : PRODUCTS.filter(p => !p.hidden && (f === 'all' || p.pet === f || p.type === f || (f === 'sale' && p.sale)));
+    const list = f === 'latest' ? PRODUCTS.filter(p => !p.hidden).reverse() : PRODUCTS.filter(p => !p.hidden && (f === 'all' || p.pet === f || p.type === f || (f === 'sale' && p.sale)));
     el.innerHTML = list.map(p => `<a class="card" href="product.html?id=${p.id}">
       <img src="${p.image}" alt="${p.name}" loading="lazy" width="400" height="500">
       <h3>${p.name}</h3>${priceHTML(p)}</a>`).join('');
@@ -190,7 +190,20 @@ async function reviews() {
 }
 
 reviews();
-layout(); grids(); categories(); search(); productPage(); cartPage(); share(); productStories();
+// Homepage carousel: moves by itself, pauses while the visitor is using it.
+function carousel() {
+  const el = $('.carousel'); if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let pause = 0;
+  const hold = () => pause = Date.now() + 5000;
+  ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'focusin'].forEach(n => el.addEventListener(n, hold, { passive: true }));
+  setInterval(() => {
+    if (Date.now() < pause || !el.firstElementChild) return;
+    const end = el.scrollLeft + el.clientWidth >= el.scrollWidth - 5;
+    el.scrollTo({ left: end ? 0 : el.scrollLeft + el.firstElementChild.offsetWidth + 16, behavior: 'smooth' });
+  }, 3000);
+}
+
+layout(); grids(); carousel(); categories(); search(); productPage(); cartPage(); share(); productStories();
 
 // PAYPAL CHECKOUT
 const form = $('#checkout');
