@@ -56,7 +56,9 @@
     const p = find(new URL(card.href).searchParams.get('id'));
     if (!p) return;
     let color;
-    const known = (p.colors || []).filter(hex);
+    // Nama desain ("Pug Set", "Design 60925") bukan warna, jadi tanpa titik
+    const designs = (p.colors || []).some(n => /\bset$|^design\b/i.test(n));
+    const known = designs ? [] : (p.colors || []).filter(hex);
     if (known.length) {
       const dots = known.slice(0, 5).map(name => {
         const dot = button({ className: 'x-dot', title: name, ariaLabel: 'Color ' + name }, () => {
@@ -72,6 +74,13 @@
     }
     card.append(button({ className: 'x-view', textContent: 'Quick View' }, () => open(p, color)));
   });
+
+  // Link dari Google Shopping (?size=..&color=..) langsung memilih varian, supaya harga dan foto sesuai
+  const query = new URLSearchParams(location.search);
+  for (const name of ['Size', 'Color']) {
+    const radio = [...document.querySelectorAll(`#product input[name=${name}]`)].find(r => r.value === query.get(name.toLowerCase()));
+    if (radio) { radio.checked = true; radio.dispatchEvent(new Event('change')); }
+  }
 
   // 5. Banner kepedulian hewan di beranda (kalimat dari halaman Donation; tidak ada klaim donasi)
   const latest = $('[data-grid="latest"]');
