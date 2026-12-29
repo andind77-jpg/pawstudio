@@ -3,7 +3,15 @@ const $ = s => document.querySelector(s);
 const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
 const find = id => PRODUCTS.find(p => p.id === id);
 const priceOf = (p, size) => p.sizePrices?.[size] ?? p.sale ?? p.price;
-const priceHTML = p => p.sizePrices ? `<span class="price">From ${money(Math.min(...Object.values(p.sizePrices)))}</span>` : p.sale ? `<span class="price">${money(p.sale)} <s>${money(p.price)}</s></span>` : `<span class="price">${money(p.price)}</span>`;
+// PROMO: the charged price is "sizePrices". A crossed-out price shows only for sizes listed
+// in "wasPrices" with a higher number. Optional "promoLabel", e.g. "Launch Sale".
+const tag = (p, size, from) => { const n = priceOf(p, size), was = p.wasPrices?.[size];
+  return `${from ? 'From ' : ''}${money(n)}${was > n ? ` <s>${money(was)}</s> <small>${p.promoLabel || 'Sale'}</small>` : ''}`; };
+const priceHTML = p => { const sizes = p.sizes || SIZES, low = sizes.reduce((x, y) => priceOf(p, y) < priceOf(p, x) ? y : x);
+  return `<span class="price">${tag(p, low, sizes.some(s => priceOf(p, s) !== priceOf(p, low)))}</span>`; };
+
+// Old sample products (.svg drawings) stay out of listings.
+PRODUCTS.forEach(p => { if (p.image.endsWith('.svg')) p.hidden = true; });
 
 // Cart stores only id, size, color and quantity. Prices always come from products.js.
 let memory = [];
@@ -32,7 +40,7 @@ function layout() {
     <nav>${NAV.map(([f,t]) => `<a href="${f}.html">${t}</a>`).join('')}</nav>
     <a class="bag" href="cart.html">Cart (<span id="count">0</span>)</a>`;
   $('footer').innerHTML = `<div><strong class="logo">PAW STUDIO</strong><p>Comfort With Character.</p></div>
-    <p><a href="shipping.html">Shipping & Returns</a><br><a href="contact.html">Contact Us</a><br>© ${new Date().getFullYear()} PAW STUDIO</p>`;
+    <p><a href="/blog">Blog</a><br><a href="/shipping">Shipping & Returns</a><br><a href="/privacy">Privacy Policy</a><br><a href="/terms">Terms of Service</a><br><a href="/contact">Contact Us</a><br>© ${new Date().getFullYear()} PAW STUDIO</p>`;
   $('#menu').onclick = e => e.target.setAttribute('aria-expanded', $('nav').classList.toggle('open'));
   updateCount();
 }
@@ -41,7 +49,7 @@ function layout() {
 function grids() {
   document.querySelectorAll('[data-grid]').forEach(el => {
     const f = el.dataset.grid;
-    const list = PRODUCTS.filter(p => !p.hidden && (f === 'all' || p.pet === f || p.type === f || (f === 'sale' && p.sale)));
+    const list = f === 'latest' ? PRODUCTS.filter(p => !p.hidden).slice(-8).reverse() : PRODUCTS.filter(p => !p.hidden && (f === 'all' || p.pet === f || p.type === f || (f === 'sale' && p.sale)));
     el.innerHTML = list.map(p => `<a class="card" href="product.html?id=${p.id}">
       <img src="${p.image}" alt="${p.name}" loading="lazy" width="400" height="500">
       <h3>${p.name}</h3>${priceHTML(p)}</a>`).join('');
@@ -55,12 +63,12 @@ function productPage() {
   document.title = `${p.seoTitle || p.name} | PAW STUDIO`;
   $('meta[name=description]').content = p.metaDescription || p.description;
   const canon = document.querySelector('link[rel=canonical]') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'canonical' }));
-  canon.href = `https://pawstudio.store/product.html?id=${p.id}`;
+  canon.href = `https://www.pawstudio.store/product?id=${p.id}`;
   const ld = document.createElement('script'); ld.type = 'application/ld+json';
   ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description,
     image: [p.image, ...(p.photos || [])].map(i => 'https://pawstudio.store/' + i), sku: p.id, brand: { '@type': 'Brand', name: 'PAW STUDIO' },
     offers: { '@type': 'Offer', priceCurrency: 'USD', price: (p.sale ?? p.price).toFixed(2), availability: 'https://schema.org/InStock', url: 'https://pawstudio.store/product.html?id=' + p.id } });
-  if (p.collection) document.head.appendChild(ld);
+  if (p.collection && !$('script[type="application/ld+json"]')) document.head.appendChild(ld);
   const choices = (name, list) => `<fieldset><legend>${name}</legend>${list.map(v => `<label class="chip"><input type="radio" name="${name}" value="${v}" required><span>${v}</span></label>`).join('')}</fieldset>`;
   const media = `<img src="${p.image}" alt="${p.alt || p.name}" width="400" height="500">` +
     (p.videos || []).map(v => `<video src="${v.src}" poster="${v.poster}" controls playsinline preload="none"></video>`).join('') +
@@ -70,16 +78,17 @@ function productPage() {
   box.innerHTML = `${p.videos || p.photos ? `<div class="gallery">${media}</div>` : media}
     <form><p><a href="index.html">Home</a> › <a href="shop.html">Shop</a> › <a href="shop.html?cat=${p.category}">${(p.category || '').split('/').pop().replace('-', ' ')}</a></p><h1>${p.name}</h1>${priceHTML(p)}${p.hook ? `<p><strong>${p.hook}</strong></p>` : ''}<p>${p.description}</p>${models}${p.tags ? `<p>Tags: ${p.tags.map(t => `<a href="shop.html?q=${t}">${t}</a>`).join(', ')}</p>` : ''}
     ${choices('Size', p.sizes || SIZES)}${choices('Color', p.colors)}
-    <button class="btn">Add to cart</button><p role="status" id="note"></p>${guide}</form>`;
+    <button class="btn">Add to cart</button><div role="status" id="note"></div>${guide}</form>`;
   if (p.colorImages) box.querySelectorAll('input[name=Color]').forEach(r => r.onchange = () => { box.querySelector('img').src = p.colorImages[r.value]; });
-  if (p.sizePrices) box.querySelectorAll('input[name=Size]').forEach(r => r.onchange = () => { box.querySelector('form .price').textContent = money(priceOf(p, r.value)); });
+  if (p.sizePrices) box.querySelectorAll('input[name=Size]').forEach(r => r.onchange = () => { box.querySelector('form .price').innerHTML = tag(p, r.value); });
   box.querySelector('form').onsubmit = e => {
     e.preventDefault();
     const d = new FormData(e.target), size = d.get('Size'), color = d.get('Color');
     const cart = getCart(), item = cart.find(i => i.id === p.id && i.size === size && i.color === color);
     if (item) item.qty = Math.min(item.qty + 1, 10); else cart.push({id:p.id, size, color, qty:1});
     saveCart(cart);
-    $('#note').innerHTML = 'Added to cart. <a href="cart.html">View cart</a>';
+    $('#note').innerHTML = `<div class="added"><strong>✓ Added to your cart!</strong><p>Next step: open your cart, fill in your shipping details, then pay with PayPal.</p><a class="go" href="cart.html">Go to cart &amp; checkout</a><a href="shop.html">Continue shopping</a></div>`;
+    $('#note').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };
 }
 
@@ -145,7 +154,43 @@ function categories() {
   grid.querySelectorAll('.card').forEach(a => { if (!ids.includes(new URL(a.href).searchParams.get('id'))) a.remove(); });
 }
 
-layout(); grids(); categories(); search(); productPage(); cartPage();
+// Share buttons on product and blog pages.
+function share() {
+  const box = $('[data-share]') || $('#product form'); if (!box) return;
+  const link = $('link[rel=canonical]').href, img = $('#product img, #blog img');
+  const u = encodeURIComponent(link), t = encodeURIComponent(document.title);
+  const pin = `https://www.pinterest.com/pin/create/button/?url=${u}&media=${encodeURIComponent(img ? img.src : '')}&description=${t}`;
+  box.insertAdjacentHTML('beforeend', `<p class="share">Share: <a href="${pin}" target="_blank" rel="noopener">Pinterest</a> <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a> <button type="button" class="link">Copy link</button></p>`);
+  const copy = box.querySelector('.share button');
+  copy.onclick = () => navigator.clipboard.writeText(link).then(() => copy.textContent = 'Link copied');
+}
+// Product page: link to the blog posts that feature this product.
+async function productStories() {
+  const form = $('#product form'); if (!form) return;
+  const id = new URLSearchParams(location.search).get('id');
+  const match = (await (await fetch('/js/posts.js')).text()).match(/const POSTS = (\[[\s\S]*\]);/);
+  const list = match ? JSON.parse(match[1]).filter(b => b.productId === id || (b.related || []).includes(id)) : [];
+  if (list.length) form.insertAdjacentHTML('beforeend', '<h2>Read the story</h2>' + list.map(b => `<p><a href="/blog?post=${encodeURIComponent(b.slug)}">${b.title.replace(/</g, '&lt;')}</a></p>`).join(''));
+}
+
+// Customer reviews under each product (data in js/reviews.js).
+async function reviews() {
+  const box = $('#product'), id = new URLSearchParams(location.search).get('id');
+  const p = find(id); if (!box || !p) return;
+  const match = (await (await fetch('/js/reviews.js')).text()).match(/const REVIEWS = (\[[\s\S]*\]);/);
+  const list = match ? JSON.parse(match[1]).filter(r => r.productId === id) : [];
+  const clean = s => String(s || '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const stars = n => { const k = Math.max(1, Math.min(5, Math.round(n))); return `<span class="stars" aria-label="${k} out of 5 stars">${'★'.repeat(k)}${'☆'.repeat(5 - k)}</span>`; };
+  const average = list.reduce((s, r) => s + r.stars, 0) / list.length;
+  const mail = `mailto:hello@pawstudio.store?subject=${encodeURIComponent('Review: ' + p.name)}&body=${encodeURIComponent('First name:\nOrder number:\nStars (1-5):\nYour review:\n\nAttach a photo if you like. By sending this, you agree we may publish your first name, review and photo.')}`;
+  box.insertAdjacentHTML('afterend', `<section class="reviews"><h2>Customer reviews</h2>
+    ${list.length ? `<p>${stars(average)} ${average.toFixed(1)} from ${list.length} review${list.length > 1 ? 's' : ''}</p>` : '<p>No reviews yet. Be the first to share yours.</p>'}
+    ${list.map(r => `<article>${stars(r.stars)}<p>${clean(r.text)}</p>${r.photo ? `<img src="/${clean(r.photo)}" alt="Customer photo of ${clean(p.name)}" loading="lazy">` : ''}<small>${clean(r.name)}, ${clean(r.date)}${r.note ? ` (${clean(r.note)})` : ''}</small></article>`).join('')}
+    <p><a class="btn" href="${mail}">Write a review</a></p></section>`);
+}
+
+reviews();
+layout(); grids(); categories(); search(); productPage(); cartPage(); share(); productStories();
 
 // PAYPAL CHECKOUT
 const form = $('#checkout');

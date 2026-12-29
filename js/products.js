@@ -1,126 +1,7 @@
 // Single product list for the website AND PayPal. Keep PRODUCTS as strict JSON.
+// PRICES: edit "sizePrices" (one price per size). For a promo, lower "sizePrices" and add "wasPrices" with the normal price per size.
 const SIZES = ["XS","S","M","L","XL","2XL"];
 const PRODUCTS = [
- {
-  "image": "images/midnight-whiskers.svg",
-  "description": "A relaxed-fit sleep style with a cat print. Sample description: add fabric, measurements and care details from your supplier.",
-  "id": "midnight-whiskers",
-  "name": "Midnight Whiskers Pajama Set",
-  "pet": "cat",
-  "type": "sleepwear",
-  "price": 44,
-  "sale": 36,
-  "colors": [
-   "Cocoa",
-   "Blush"
-  ],
-  "category": "for-humans/sleepwear"
- },
- {
-  "image": "images/nap-club.svg",
-  "description": "A relaxed-fit sleep style with a cat print. Sample description: add fabric, measurements and care details from your supplier.",
-  "id": "nap-club",
-  "name": "Cat Nap Club Sleep Shirt",
-  "pet": "cat",
-  "type": "sleepwear",
-  "price": 32,
-  "sale": null,
-  "colors": [
-   "Ivory",
-   "Blush"
-  ],
-  "category": "for-humans/sleepwear"
- },
- {
-  "image": "images/purr-lounge.svg",
-  "description": "A relaxed-fit lounge pant with a cat print. Sample description: add fabric, measurements and care details from your supplier.",
-  "id": "purr-lounge",
-  "name": "Purr Print Lounge Pants",
-  "pet": "cat",
-  "type": "lounge",
-  "price": 34,
-  "sale": 28,
-  "colors": [
-   "Oat",
-   "Cocoa"
-  ],
-  "category": "for-humans/lounge-pants"
- },
- {
-  "image": "images/calico-pants.svg",
-  "description": "A relaxed-fit lounge pant with a cat print. Sample description: add fabric, measurements and care details from your supplier.",
-  "id": "calico-pants",
-  "name": "Calico Corner Wide Pants",
-  "pet": "cat",
-  "type": "lounge",
-  "price": 36,
-  "sale": null,
-  "colors": [
-   "Ivory",
-   "Oat"
-  ],
-  "category": "for-humans/lounge-pants"
- },
- {
-  "image": "images/good-dog.svg",
-  "description": "A relaxed-fit sleep style with a dog print. Sample description: add fabric, measurements and care details from your supplier.",
-  "id": "good-dog",
-  "name": "Good Dog Pajama Set",
-  "pet": "dog",
-  "type": "sleepwear",
-  "price": 44,
-  "sale": null,
-  "colors": [
-   "Oat",
-   "Cocoa"
-  ],
-  "category": "for-humans/sleepwear"
- },
- {
-  "image": "images/puppy-dream.svg",
-  "description": "A relaxed-fit sleep style with a dog print. Sample description: add fabric, measurements and care details from your supplier.",
-  "id": "puppy-dream",
-  "name": "Puppy Dream Nightgown",
-  "pet": "dog",
-  "type": "sleepwear",
-  "price": 38,
-  "sale": 30,
-  "colors": [
-   "Blush",
-   "Ivory"
-  ],
-  "category": "for-humans/sleepwear"
- },
- {
-  "image": "images/walkies-pants.svg",
-  "description": "A relaxed-fit lounge pant with a dog print. Sample description: add fabric, measurements and care details from your supplier.",
-  "id": "walkies-pants",
-  "name": "Sunday Walkies Lounge Pants",
-  "pet": "dog",
-  "type": "lounge",
-  "price": 34,
-  "sale": null,
-  "colors": [
-   "Cocoa",
-   "Oat"
-  ],
-  "category": "for-humans/lounge-pants"
- },
- {
-  "image": "images/dachshund-pants.svg",
-  "description": "A relaxed-fit lounge pant with a dog print. Sample description: add fabric, measurements and care details from your supplier.",
-  "id": "dachshund-pants",
-  "name": "Long Dog Lounge Pants",
-  "pet": "dog",
-  "type": "lounge",
-  "price": 36,
-  "sale": 29,
-  "colors": [
-   "Blush",
-   "Oat"
-  ],
-  "category": "for-humans/lounge-pants"
- },
  {
   "image": "images/cat-embroidered-pajama-set-women.jpg",
   "description": "These black cat pajamas for women feature an embroidered kitty peeking out of the chest pocket, finished with pink piping and matching pink buttons. The long sleeve set has a lapel collar, a button front top and ankle length pants in soft ivory. The fabric is 95% polyester and 5% spandex, with a gentle stretch that feels comfortable for cozy nights and lazy mornings. It is a thoughtful gift for cat lovers and cat moms who like cute details without a loud print. Sizing runs small, so compare your measurements with the size guide before choosing.",
@@ -216,7 +97,13 @@ const PRODUCTS = [
   "seoTitle": "Black Cat Pajamas for Women, Long Sleeve Set",
   "hook": "Meet the little black cat who lives in your pocket.",
   "metaDescription": "Black cat pajamas for women with an embroidered pocket kitty, pink piping and long pants. A cozy gift for cat lovers.",
-  "alt": "Ivory pajama set with pink piping and an embroidered black cat on the pocket"
+  "alt": "Ivory pajama set with pink piping and an embroidered black cat on the pocket",
+  "sizePrices": {
+   "M": 27.45,
+   "L": 27.45,
+   "XL": 27.45,
+   "2XL": 27.45
+  }
  },
  {
   "image": "images/floral-heart-ruffle-pajama-set-women.jpg",
@@ -304,7 +191,13 @@ const PRODUCTS = [
    "pajamas",
    "sleepwear",
    "women"
-  ]
+  ],
+  "sizePrices": {
+   "M": 27.45,
+   "L": 27.45,
+   "XL": 27.45,
+   "2XL": 27.45
+  }
  },
  {
   "image": "images/cute-shorts-dachshund-pajamas-for-women-01-white.jpg",
@@ -386,7 +279,13 @@ const PRODUCTS = [
   "collection": "Everyday",
   "hook": "For the proud dachshund mom who never wants to take her puppy print off.",
   "metaDescription": "Dachshund pajama set for women: short sleeve top and shorts in a playful wiener dog print. A sweet gift for dog moms.",
-  "alt": "Woman wearing a short sleeve dachshund print pajama set with shorts"
+  "alt": "Woman wearing a short sleeve dachshund print pajama set with shorts",
+  "sizePrices": {
+   "S": 33.87,
+   "M": 33.87,
+   "L": 33.87,
+   "XL": 33.87
+  }
  },
  {
   "id": "dachshund-short-sleeve-pajamas-for-women",
@@ -509,7 +408,14 @@ const PRODUCTS = [
     "20.87",
     "12.60"
    ]
-  ]
+  ],
+  "sizePrices": {
+   "S": 33,
+   "M": 33,
+   "L": 33,
+   "XL": 33,
+   "XXL": 33
+  }
  },
  {
   "id": "dachshund-print-t-shirt-for-women",
@@ -584,6 +490,13 @@ const PRODUCTS = [
    "Design 60935": "images/dachshund-print-t-shirt-for-women-03.jpg",
    "Design 60936": "images/dachshund-print-t-shirt-for-women-02.jpg",
    "Design 91962": "images/dachshund-print-t-shirt-for-women-08.jpg"
+  },
+  "sizePrices": {
+   "S": 20.78,
+   "M": 20.78,
+   "L": 20.78,
+   "XL": 20.78,
+   "XXL": 20.78
   }
  },
  {
@@ -656,7 +569,13 @@ const PRODUCTS = [
     "38.58",
     "23.23"
    ]
-  ]
+  ],
+  "sizePrices": {
+   "S": 32.37,
+   "M": 32.37,
+   "L": 32.37,
+   "XL": 32.37
+  }
  },
  {
   "id": "dachshund-print-hoodie-for-kids",
@@ -767,7 +686,16 @@ const PRODUCTS = [
     "15.75",
     "20.08"
    ]
-  ]
+  ],
+  "sizePrices": {
+   "100": 35.67,
+   "110": 35.67,
+   "120": 35.67,
+   "130": 35.67,
+   "140": 35.67,
+   "150": 35.67,
+   "160": 35.67
+  }
  },
  {
   "id": "dachshund-print-long-sleeve-sweatshirt-for-women",
@@ -895,7 +823,15 @@ const PRODUCTS = [
     "30.31",
     "24.02"
    ]
-  ]
+  ],
+  "sizePrices": {
+   "S": 30.16,
+   "M": 30.16,
+   "L": 30.16,
+   "XL": 30.16,
+   "XXL": 30.16,
+   "XXXL": 30.16
+  }
  },
  {
   "id": "dachshund-slippers-for-women",
@@ -965,7 +901,13 @@ const PRODUCTS = [
     "10",
     "10.63"
    ]
-  ]
+  ],
+  "sizePrices": {
+   "37-38": 21.55,
+   "39-40": 21.55,
+   "41-42": 21.55,
+   "43-44": 21.55
+  }
  },
  {
   "id": "dachshund-print-throw-blanket",

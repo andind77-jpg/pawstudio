@@ -486,3 +486,12 @@ header .logo::after {
 /* Tabel ukuran lebar tidak melebarkan halaman di HP */
 #product>*,#product fieldset{min-width:0}
 .size-wrap{max-width:100%}
+
+/* "Added to cart" box */
+.added{border:3px solid #455447;border-radius:14px;background:#fde7ec;padding:1.1rem;margin:1rem 0;text-align:center}
+.added strong{font-size:1.2rem;color:#455447}
+.added a{display:block;margin-top:.6rem;color:#455447}
+.added .go{background:#455447;color:#fff;border-radius:99px;padding:.85rem;font-weight:900;text-decoration:none}
+.share a,.share button{margin-right:.8rem}
+.reviews{margin-top:2.5rem}.reviews article{border-bottom:1px solid #ddd;padding:1rem 0}
+.reviews img{max-width:180px;border-radius:10px;display:block;margin-bottom:.5rem}.stars{color:#c98a12;font-size:1.2rem}

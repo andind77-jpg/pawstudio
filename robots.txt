@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://pawstudio.store/sitemap.xml
+Disallow: /api/
+Sitemap: https://www.pawstudio.store/sitemap.xml
