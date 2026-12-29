@@ -4,7 +4,7 @@ import { esc, url, isLive, loadList } from './_shared.js';
 export async function onRequestGet({ request, env }) {
   const products = (await loadList(request, env, '/js/products.js', 'PRODUCTS')).filter(isLive);
   const posts = await loadList(request, env, '/js/posts.js', 'POSTS');
-  const pages = ['', 'shop', 'cats', 'dogs', 'sleepwear', 'about', 'mission', 'donation', 'behind-the-craft', 'contact', 'shipping', 'privacy', 'terms'];
+  const pages = ['', 'shop', 'cats', 'dogs', 'sleepwear', 'about', 'mission', 'donation', 'behind-the-craft', 'contact', 'shipping', 'privacy', 'terms', 'disclaimer'];
   const entry = (path, extra = '') => `<url><loc>${esc(url(path))}</loc>${extra}</url>`;
   const media = p => [...new Set([p.image, ...(p.photos || [])])].map(i => `<image:image><image:loc>${esc(url(i))}</image:loc></image:image>`).join('') +
     (p.videos || []).map(v => `<video:video><video:thumbnail_loc>${esc(url(v.poster))}</video:thumbnail_loc><video:title>${esc(p.name)}</video:title><video:description>${esc(p.metaDescription || p.name)}</video:description><video:content_loc>${esc(url(v.src))}</video:content_loc></video:video>`).join('');

@@ -40,7 +40,7 @@ function layout() {
     <nav>${NAV.map(([f,t]) => `<a href="${f}.html">${t}</a>`).join('')}</nav>
     <a class="bag" href="cart.html">Cart (<span id="count">0</span>)</a>`;
   $('footer').innerHTML = `<div><strong class="logo">PAW STUDIO</strong><p>Comfort With Character.</p></div>
-    <p><a href="/blog">Blog</a><br><a href="/shipping">Shipping & Returns</a><br><a href="/privacy">Privacy Policy</a><br><a href="/terms">Terms of Service</a><br><a href="/contact">Contact Us</a><br>© ${new Date().getFullYear()} PAW STUDIO</p>`;
+    <p><a href="/blog">Blog</a><br><a href="/shipping">Shipping & Returns</a><br><a href="/privacy">Privacy Policy</a><br><a href="/terms">Terms of Service</a><br><a href="/disclaimer">Disclaimer</a><br><a href="/contact">Contact Us</a><br>© ${new Date().getFullYear()} PAW STUDIO</p>`;
   $('#menu').onclick = e => e.target.setAttribute('aria-expanded', $('nav').classList.toggle('open'));
   updateCount();
 }
