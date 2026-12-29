@@ -502,3 +502,28 @@ header .logo::after {
 @media(max-width:800px){.grid.carousel{grid-auto-columns:calc((100% - 16px) / 2)}}
 footer{padding-top:1.2rem;padding-bottom:1.2rem}
 .foot-links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;margin:0}
+
+/* v9: kartu produk dan box koleksi lebih kecil */
+.grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.card h3 { font-size: .95rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; margin: .6rem 0 .2rem;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.card .price { font-size: .9rem; }
+.grid.carousel { grid-auto-columns: calc((100% - 64px) / 5); }
+
+/* Box koleksi: "main.home" supaya menang atas home.css */
+main.home .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; max-width: 960px; margin-inline: auto; }
+main.home .tiles .tile { display: flex; flex-direction: column; align-items: stretch; min-height: 0; height: auto; padding: 0; overflow: hidden; }
+main.home .tiles .tile img { width: 100%; height: auto; min-height: 0; aspect-ratio: 1 / 1; object-fit: cover; }
+main.home .tiles .tile strong { display: block; padding: .5rem .7rem .6rem; font-size: .95rem; line-height: 1.3; }
+main.home .tiles .tile small { display: block; font-size: .75rem; }
+
+@media (max-width: 800px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem .7rem; padding-inline: 3%; }
+  /* 2,3 kartu terlihat: lebih kecil dan memberi tanda bisa digeser */
+  .grid.carousel { grid-auto-columns: calc((100% - 24px) / 2.3); gap: 12px; padding-inline: 0; }
+  .card h3 { font-size: .85rem; }
+  main.home .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-inline: 6%; }
+  main.home .tiles .tile img { aspect-ratio: 5 / 4; }
+  main.home .tiles .tile strong { font-size: .82rem; padding: .4rem .6rem .5rem; }
+  main.home .tiles .tile small { font-size: .7rem; }
+}
