@@ -85,7 +85,13 @@ function productPage() {
     ${choices('Size', p.sizes || SIZES)}${choices('Color', p.colors)}
     <button class="btn">Add to cart</button><div role="status" id="note"></div>${guide}</form>`;
   if (p.colorImages) box.querySelectorAll('input[name=Color]').forEach(r => r.onchange = () => { box.querySelector('img').src = p.colorImages[r.value]; });
-  box.querySelector('form').addEventListener('change', e => { const d = new FormData(e.currentTarget); box.querySelector('form .price').innerHTML = priceInner(p, d.get('Size'), d.get('Color')); });
+  // Big price box above the button; both prices follow the chosen size and colour.
+  box.querySelector('form .btn').insertAdjacentHTML('beforebegin', `<div class="price-box" role="status"><small>Price</small>${priceHTML(p)}</div>`);
+  box.querySelector('form').addEventListener('change', e => {
+    const d = new FormData(e.currentTarget);
+    box.querySelectorAll('form .price').forEach(el => el.innerHTML = priceInner(p, d.get('Size'), d.get('Color')));
+    box.querySelector('.price-box').animate([{ transform: 'scale(1.04)', background: '#fde7ec' }, { transform: 'none' }], 500);
+  });
   box.querySelector('form').onsubmit = e => {
     e.preventDefault();
     const d = new FormData(e.target), size = d.get('Size'), color = d.get('Color');
