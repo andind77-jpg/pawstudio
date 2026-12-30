@@ -139,7 +139,7 @@ export async function onRequestPost({ request, env }) {
         return response({ error: 'Invalid cart item.' }, 400);
       }
 
-      const price = product.sizePrices?.[item.size] ?? product.sale ?? product.price;
+      const price = product.variantPrices?.[item.color]?.[item.size] ?? product.sizePrices?.[item.size] ?? product.sale ?? product.price;
       subtotal += price * qty;
 
       paypalItems.push({

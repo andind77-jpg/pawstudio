@@ -25,7 +25,7 @@
     const sizes = p.sizes || SIZES;
     const img = el('img', { src: p.colorImages?.[color] || p.image, alt: p.name });
     const price = el('div', { innerHTML: priceHTML(p) });
-    const choices = (name, list, picked) => el('fieldset', {}, [el('legend', { textContent: name }), ...list.map(v =>
+    const choices = (name, list, picked) => el('fieldset', {}, [el('legend', { textContent: name === 'Color' ? p.optionName || name : name }), ...list.map(v =>
       el('label', { className: 'chip' }, [el('input', { type: 'radio', name, value: v, required: true, checked: v === picked }), el('span', { textContent: v })]))]);
     const note = el('p', { role: 'status' });
     const close = el('button', { type: 'button', className: 'x-close', textContent: '×', ariaLabel: 'Close', onclick: () => dialog.close() });
@@ -33,7 +33,7 @@
       el('button', { className: 'btn', textContent: 'Add to cart' }), note,
       el('p', {}, [el('a', { href: 'product.html?id=' + p.id, textContent: 'View full details & size guide' })])]);
     form.onchange = e => {
-      if (e.target.name === 'Size' && p.sizePrices) price.innerHTML = `<span class="price">${tag(p, e.target.value)}</span>`;
+      const d = new FormData(form); price.innerHTML = `<span class="price">${priceInner(p, d.get('Size'), d.get('Color'))}</span>`;
       if (e.target.name === 'Color' && p.colorImages?.[e.target.value]) img.src = p.colorImages[e.target.value];
     };
     form.onsubmit = e => {
@@ -45,6 +45,7 @@
       if ($('#cart')) cartPage();
       note.replaceChildren('✓ Added to your cart! ', el('a', { href: 'cart.html', textContent: 'Go to cart & checkout' }));
     };
+    if (color) price.innerHTML = `<span class="price">${priceInner(p, null, color)}</span>`;
     dialog.replaceChildren(close, img, form);
     dialog.showModal();
   }
@@ -52,7 +53,7 @@
   // 4. Titik warna + tombol Quick View di setiap kartu produk
   // Klik di dalam kartu (yang berupa link) tidak boleh berpindah halaman
   const button = (props, run) => el('button', { type: 'button', ...props, onclick: e => { e.preventDefault(); e.stopPropagation(); run(); } });
-  document.querySelectorAll('.grid .card').forEach(card => {
+  new Set([...document.querySelectorAll('.grid .card'), ...($('.carousel')?.allCards || [])]).forEach(card => {
     const p = find(new URL(card.href).searchParams.get('id'));
     if (!p) return;
     let color;

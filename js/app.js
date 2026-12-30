@@ -2,13 +2,18 @@ const SHIPPING = 9.99, KEY = 'pawstudio-cart';
 const $ = s => document.querySelector(s);
 const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
 const find = id => PRODUCTS.find(p => p.id === id);
-const priceOf = (p, size) => p.sizePrices?.[size] ?? p.sale ?? p.price;
+const priceOf = (p, size, color) => p.variantPrices?.[color]?.[size] ?? p.sizePrices?.[size] ?? p.sale ?? p.price;
 // PROMO: the charged price is "sizePrices". A crossed-out price shows only for sizes listed
 // in "wasPrices" with a higher number. Optional "promoLabel", e.g. "Launch Sale".
-const tag = (p, size, from) => { const n = priceOf(p, size), was = p.wasPrices?.[size];
+const tag = (p, size, color, from) => { const n = priceOf(p, size, color), was = p.wasPrices?.[size];
   return `${from ? 'From ' : ''}${money(n)}${was > n ? ` <s>${money(was)}</s> <small>${p.promoLabel || 'Sale'}</small>` : ''}`; };
-const priceHTML = p => { const sizes = p.sizes || SIZES, low = sizes.reduce((x, y) => priceOf(p, y) < priceOf(p, x) ? y : x);
-  return `<span class="price">${tag(p, low, sizes.some(s => priceOf(p, s) !== priceOf(p, low)))}</span>`; };
+// Price for the current choice; "From" the lowest one while choices are still open.
+const priceInner = (p, size, color) => {
+  const all = (size ? [size] : p.sizes || SIZES).flatMap(s => (color ? [color] : p.colors || ['']).map(c => [s, c]));
+  const low = all.reduce((x, y) => priceOf(p, ...y) < priceOf(p, ...x) ? y : x);
+  return tag(p, ...low, all.some(v => priceOf(p, ...v) !== priceOf(p, ...low)));
+};
+const priceHTML = p => `<span class="price">${priceInner(p)}</span>`;
 
 // Old sample products (.svg drawings) stay out of listings.
 PRODUCTS.forEach(p => { if (p.image.endsWith('.svg')) p.hidden = true; });
@@ -69,7 +74,7 @@ function productPage() {
     image: [p.image, ...(p.photos || [])].map(i => 'https://pawstudio.store/' + i), sku: p.id, brand: { '@type': 'Brand', name: 'PAW STUDIO' },
     offers: { '@type': 'Offer', priceCurrency: 'USD', price: (p.sale ?? p.price).toFixed(2), availability: 'https://schema.org/InStock', url: 'https://pawstudio.store/product.html?id=' + p.id } });
   if (p.collection && !$('script[type="application/ld+json"]')) document.head.appendChild(ld);
-  const choices = (name, list) => `<fieldset><legend>${name}</legend>${list.map(v => `<label class="chip"><input type="radio" name="${name}" value="${v}" required><span>${v}</span></label>`).join('')}</fieldset>`;
+  const choices = (name, list) => `<fieldset><legend>${name === 'Color' ? p.optionName || name : name}</legend>${list.map(v => `<label class="chip"><input type="radio" name="${name}" value="${v}" required><span>${name === 'Color' && p.colorImages?.[v] ? `<img class="swatch" src="${p.colorImages[v]}" alt="">` : ''}${v}</span></label>`).join('')}</fieldset>`;
   const media = `<img src="${p.image}" alt="${p.alt || p.name}" width="400" height="500">` +
     (p.videos || []).map(v => `<video src="${v.src}" poster="${v.poster}" controls playsinline preload="none"></video>`).join('') +
     (p.photos || []).map(src => `<img src="${src}" alt="${p.alt || p.name}, more views" loading="lazy">`).join('');
@@ -80,7 +85,7 @@ function productPage() {
     ${choices('Size', p.sizes || SIZES)}${choices('Color', p.colors)}
     <button class="btn">Add to cart</button><div role="status" id="note"></div>${guide}</form>`;
   if (p.colorImages) box.querySelectorAll('input[name=Color]').forEach(r => r.onchange = () => { box.querySelector('img').src = p.colorImages[r.value]; });
-  if (p.sizePrices) box.querySelectorAll('input[name=Size]').forEach(r => r.onchange = () => { box.querySelector('form .price').innerHTML = tag(p, r.value); });
+  box.querySelector('form').addEventListener('change', e => { const d = new FormData(e.currentTarget); box.querySelector('form .price').innerHTML = priceInner(p, d.get('Size'), d.get('Color')); });
   box.querySelector('form').onsubmit = e => {
     e.preventDefault();
     const d = new FormData(e.target), size = d.get('Size'), color = d.get('Color');
@@ -97,10 +102,10 @@ function cartPage() {
   const cart = getCart();
   $('#checkout').hidden = !cart.length;
   if (!cart.length) { box.innerHTML = '<p>Your cart is empty. <a href="shop.html">Find your pajamas</a>.</p>'; return; }
-  const sub = cart.reduce((s,i) => s + priceOf(find(i.id), i.size) * i.qty, 0);
+  const sub = cart.reduce((s,i) => s + priceOf(find(i.id), i.size, i.color) * i.qty, 0);
   box.innerHTML = cart.map((i,n) => { const p = find(i.id); return `<div class="line">
-    <img src="${p.image}" alt="" width="80" height="100">
-    <div><strong>${p.name}</strong><br><span class="variant"></span><br>${money(priceOf(p, i.size))}</div>
+    <img src="${p.colorImages?.[i.color] || p.image}" alt="" width="80" height="100">
+    <div><strong>${p.name}</strong><br><span class="variant"></span><br>${money(priceOf(p, i.size, i.color))}</div>
     <input type="number" min="1" max="10" value="${i.qty}" data-n="${n}" aria-label="Quantity of ${p.name}">
     <button class="link" data-remove="${n}">Remove</button></div>`; }).join('') +
     `<p class="totals">Subtotal: ${money(sub)}<br>US shipping: ${money(SHIPPING)}<br><strong>Estimated total: ${money(sub + SHIPPING)}</strong></p>`;
@@ -190,20 +195,44 @@ async function reviews() {
 }
 
 reviews();
-// Homepage carousel: moves by itself, pauses while the visitor is using it.
+// Homepage showcase: two rows of random products that slide to the left by themselves.
 function carousel() {
-  const el = $('.carousel'); if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let pause = 0;
-  const hold = () => pause = Date.now() + 5000;
-  ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'focusin'].forEach(n => el.addEventListener(n, hold, { passive: true }));
-  let dir = 1;
-  setInterval(() => {
-    if (Date.now() < pause || !el.firstElementChild) return;
-    // Slide to the right, then back to the left.
-    if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 5) dir = -1;
-    else if (el.scrollLeft <= 5) dir = 1;
-    el.scrollBy({ left: dir * (el.firstElementChild.offsetWidth + 16), behavior: 'smooth' });
-  }, 3000);
+  const el = $('.carousel'); if (!el) return;
+  const cards = [...el.children];
+  el.allCards = cards;
+  cards.forEach(c => c.querySelector('img').loading = 'eager');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const count = () => Math.min(innerWidth <= 800 ? 4 : 8, cards.length);
+  let queue = [], busy = false;
+  // Random products; every product gets a turn before any repeats.
+  const pick = () => {
+    const set = [];
+    while (set.length < count()) {
+      if (!queue.length) queue = [...cards].sort(() => Math.random() - .5);
+      const card = queue.shift();
+      if (!set.includes(card)) set.push(card);
+    }
+    return set;
+  };
+  const here = { opacity: 1, transform: 'none' };
+  const move = (card, from, to, delay) => card.animate([from, to], { duration: 450, delay, easing: 'ease', fill: 'both' });
+  async function next() {
+    if (busy) return; busy = true;
+    const out = [...el.children].map((c, i) => move(c, here, { opacity: 0, transform: calm ? 'none' : 'translateX(-60px)' }, i * 30));
+    await Promise.all(out.map(x => x.finished));
+    const set = pick();
+    el.replaceChildren(...set);
+    out.forEach(x => x.cancel());
+    set.forEach((c, i) => { c.getAnimations().forEach(x => x.cancel()); move(c, { opacity: 0, transform: calm ? 'none' : 'translateX(80px) scale(.85)' }, here, i * 60); });
+    busy = false;
+  }
+  el.replaceChildren(...pick());
+  // Waits while the mouse is on a product or Quick View is open.
+  setInterval(() => { if (!document.hidden && !el.querySelector('.card:hover') && !$('dialog[open]')) next(); }, 3500);
+  let x = 0;
+  el.addEventListener('touchstart', e => x = e.touches[0].clientX, { passive: true });
+  el.addEventListener('touchend', e => { if (Math.abs(e.changedTouches[0].clientX - x) > 50) next(); }, { passive: true });
+  addEventListener('resize', () => { if (el.children.length !== count()) el.replaceChildren(...pick()); });
 }
 
 layout(); grids(); carousel(); categories(); search(); productPage(); cartPage(); share(); productStories();
