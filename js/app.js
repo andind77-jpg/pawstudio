@@ -81,10 +81,9 @@ function productPage() {
   const guide = p.sizeGuide ? `<h2>Size guide (inches)</h2><div class="size-wrap"><table class="size-guide"><tr>${(p.guideHead || ['Size','Bust','Shoulder','Top length','Sleeve','Waist','Hips','Pants']).map(h => `<th>${h}</th>`).join('')}</tr>${p.sizeGuide.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div><p>${p.guideNote || 'Asian sizing runs small. We suggest ordering 1–2 sizes up. Measurements may vary by about 1 inch, and colors may look slightly different on screen.'}</p>` : '';
   const models = p.models ? `<p>Style</p><p>${p.models.map(([label,id]) => `<a class="model${id === p.id ? ' active' : ''}" href="product.html?id=${id}">${label}</a>`).join(' ')}</p>` : '';
   box.innerHTML = `${p.videos || p.photos ? `<div class="gallery">${media}</div>` : media}
-    <form><p><a href="index.html">Home</a> › <a href="shop.html">Shop</a> › <a href="shop.html?cat=${p.category}">${(p.category || '').split('/').pop().replace('-', ' ')}</a></p><h1>${p.name}</h1>${priceHTML(p)}${p.hook ? `<p><strong>${p.hook}</strong></p>` : ''}<p>${p.description}</p>${models}${p.tags ? `<p>Tags: ${p.tags.map(t => `<a href="shop.html?q=${t}">${t}</a>`).join(', ')}</p>` : ''}
-    ${choices('Size', p.sizes || SIZES)}${choices('Color', p.colors)}
-    <button class="btn">Add to cart</button><div role="status" id="note"></div>${guide}</form>`;
-  if (p.colorImages) box.querySelectorAll('input[name=Color]').forEach(r => r.onchange = () => { box.querySelector('img').src = p.colorImages[r.value]; });
+    <form><h1>${p.name}</h1>${models}${choices('Color', p.colors)}${choices('Size', p.sizes || SIZES)}
+    <button class="btn">Add to cart</button><div role="status" id="note"></div>${p.hook ? `<p><strong>${p.hook}</strong></p>` : ''}<p>${p.description}</p>${p.tags ? `<p>Tags: ${p.tags.map(t => `<a href="shop.html?q=${t}">${t}</a>`).join(', ')}</p>` : ''}<p><a href="index.html">Home</a> › <a href="shop.html">Shop</a> › <a href="shop.html?cat=${p.category}">${(p.category || '').split('/').pop().replace('-', ' ')}</a></p>${guide}</form>`;
+  slider(box, p);
   // Big price box above the button; both prices follow the chosen size and colour.
   box.querySelector('form .btn').insertAdjacentHTML('beforebegin', `<div class="price-box" role="status"><small>Price</small>${priceHTML(p)}</div>`);
   box.querySelector('form').addEventListener('change', e => {
@@ -101,6 +100,37 @@ function productPage() {
     $('#note').innerHTML = `<div class="added"><strong>✓ Added to your cart!</strong><p>Next step: open your cart, fill in your shipping details, then pay with PayPal.</p><a class="go" href="cart.html">Go to cart &amp; checkout</a><a href="shop.html">Continue shopping</a></div>`;
     $('#note').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   };
+}
+
+// One large photo at a time: swipe it, use the arrows, or pick a colour.
+function slider(box, p) {
+  const track = box.querySelector('.gallery') || box.querySelector(':scope > img');
+  const wrap = document.createElement('div'); wrap.className = 'slider';
+  const strip = document.createElement('div'); strip.className = 'slides';
+  strip.append(...(track.matches('img') ? [track] : track.children));
+  if (track.matches('.gallery')) track.remove();
+  wrap.append(strip); box.prepend(wrap);
+  const slides = [...strip.children];
+  let now = 0;
+  const count = Object.assign(document.createElement('span'), { className: 'count' });
+  const show = n => { now = (n + slides.length) % slides.length; strip.scrollTo({ left: now * strip.clientWidth, behavior: 'smooth' }); };
+  const label = () => count.textContent = `${now + 1} / ${slides.length}`;
+  if (slides.length > 1) {
+    for (const [name, step, sign] of [['prev', -1, '‹'], ['next', 1, '›']]) {
+      const b = Object.assign(document.createElement('button'), { type: 'button', className: name, textContent: sign });
+      b.setAttribute('aria-label', step < 0 ? 'Previous photo' : 'Next photo');
+      b.onclick = () => show(now + step); wrap.append(b);
+    }
+    wrap.append(count); label();
+    strip.addEventListener('scroll', () => { now = Math.round(strip.scrollLeft / strip.clientWidth); label(); strip.querySelectorAll('video').forEach(v => { if (v !== slides[now]) v.pause(); }); }, { passive: true });
+  }
+  box.querySelectorAll('input[name=Color]').forEach(r => r.addEventListener('change', () => {
+    const src = p.colorImages?.[r.value]; if (!src) return;
+    let n = slides.findIndex(s => s.tagName === 'IMG' && s.getAttribute('src') === src);
+    if (n < 0) { n = 0; slides[0].src = src; }
+    show(n);
+    if (wrap.getBoundingClientRect().bottom < 200) wrap.scrollIntoView({ behavior: 'smooth' });
+  }));
 }
 
 function cartPage() {

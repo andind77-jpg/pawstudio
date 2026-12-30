@@ -534,3 +534,20 @@ main.home .tiles .tile small { display: block; font-size: .75rem; }
 .price-box{border:3px solid #455447;border-radius:14px;background:#e8eee4;padding:.8rem 1.2rem;margin:1rem 0;text-align:center}
 .price-box>small{display:block;font-weight:700;color:#455447}
 .price-box .price{font-size:2rem}
+
+/* Product page: one large sliding photo, choices right under it */
+.slider{position:relative;min-width:0;align-self:start}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:14px;background:#f1ece4}
+.slides::-webkit-scrollbar{display:none}
+#product .slides>*{flex:0 0 100%;width:100%;height:min(62vh,640px);object-fit:contain;scroll-snap-align:start;margin:0;border-radius:0;aspect-ratio:auto}
+.slider button{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:50%;background:#ffffffd9;color:#455447;font-size:1.6rem;line-height:1;cursor:pointer}
+.slider .prev{left:8px}.slider .next{right:8px}
+.slider .count{position:absolute;right:10px;bottom:10px;background:#000a;color:#fff;border-radius:99px;padding:0 .7rem;font-size:.8rem}
+#product form h1{font-size:clamp(1.35rem,2.6vw,2rem);margin:0}
+#product fieldset{margin:.6rem 0}
+@media(max-width:800px){
+ #product{gap:.8rem}
+ #product .slides>*{height:52vh}
+ #product fieldset .chip .swatch{width:58px;height:58px}
+}
+@media(max-width:800px){#product fieldset .chip{margin-right:.2rem}#product fieldset .chip span:has(.swatch){padding:.2rem .4rem;max-width:80px}}
