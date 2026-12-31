@@ -113,7 +113,26 @@ function slider(box, p) {
   const slides = [...strip.children];
   let now = 0;
   const count = Object.assign(document.createElement('span'), { className: 'count' });
-  const show = n => { now = (n + slides.length) % slides.length; strip.scrollTo({ left: now * strip.clientWidth, behavior: 'smooth' }); };
+  // Three small photos under the big one. The one clicked swaps places with the big one.
+  const thumbs = Object.assign(document.createElement('div'), { className: 'thumbs' });
+  let shown = 0;
+  let picks = slides.map((s, i) => i).slice(1, 4);
+  const draw = () => thumbs.replaceChildren(...picks.map(n => {
+    const s = slides[n], video = s.tagName === 'VIDEO';
+    const b = Object.assign(document.createElement('button'), { type: 'button', className: video ? 'video' : '' });
+    b.setAttribute('aria-label', `${video ? 'Show video' : 'Show photo'} ${n + 1}`);
+    b.append(Object.assign(document.createElement('img'), { src: video ? s.getAttribute('poster') || p.image : s.getAttribute('src'), alt: '' }));
+    b.onclick = () => show(n);
+    return b;
+  }));
+  const sync = () => { if (now === shown) return; const i = picks.indexOf(now); if (i >= 0) picks[i] = shown; shown = now; draw(); };
+  const show = n => {
+    now = (n + slides.length) % slides.length;
+    strip.scrollTo({ left: now * strip.clientWidth, behavior: 'instant' });
+    slides[now].animate([{ opacity: .3 }, { opacity: 1 }], 300);
+    strip.querySelectorAll('video').forEach(v => { if (v !== slides[now]) v.pause(); });
+    sync(); label();
+  };
   const label = () => count.textContent = `${now + 1} / ${slides.length}`;
   if (slides.length > 1) {
     for (const [name, step, sign] of [['prev', -1, '‹'], ['next', 1, '›']]) {
@@ -121,13 +140,13 @@ function slider(box, p) {
       b.setAttribute('aria-label', step < 0 ? 'Previous photo' : 'Next photo');
       b.onclick = () => show(now + step); wrap.append(b);
     }
-    wrap.append(count); label();
-    strip.addEventListener('scroll', () => { now = Math.round(strip.scrollLeft / strip.clientWidth); label(); strip.querySelectorAll('video').forEach(v => { if (v !== slides[now]) v.pause(); }); }, { passive: true });
+    wrap.append(count); label(); draw(); box.prepend(Object.assign(document.createElement('div'), { className: 'media' })); box.firstChild.append(wrap, thumbs);
+    strip.addEventListener('scroll', () => { now = Math.round(strip.scrollLeft / strip.clientWidth); sync(); label(); strip.querySelectorAll('video').forEach(v => { if (v !== slides[now]) v.pause(); }); }, { passive: true });
   }
   box.querySelectorAll('input[name=Color]').forEach(r => r.addEventListener('change', () => {
     const src = p.colorImages?.[r.value]; if (!src) return;
     let n = slides.findIndex(s => s.tagName === 'IMG' && s.getAttribute('src') === src);
-    if (n < 0) { n = 0; slides[0].src = src; }
+    if (n < 0) { n = 0; slides[0].src = src; draw(); }
     show(n);
     if (wrap.getBoundingClientRect().bottom < 200) wrap.scrollIntoView({ behavior: 'smooth' });
   }));

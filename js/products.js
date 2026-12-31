@@ -698,141 +698,126 @@ const PRODUCTS = [
   }
  },
  {
-  "id": "dachshund-print-long-sleeve-sweatshirt-for-women",
-  "name": "Dachshund Print Long Sleeve Sweatshirt for Women",
-  "seoTitle": "Dachshund Sweatshirt for Women, Long Sleeve",
-  "metaDescription": "Dachshund sweatshirt for women with a round neck and a Parisian pup print. A sweet gift for dog moms. Shop yours.",
-  "hook": "A little Parisian pup for your coffee run.",
-  "description": "This dachshund sweatshirt for women features a little Parisian pup in a pink beret and round glasses, holding a cup of coffee. It has long sleeves and a round neck, and pairs easily with black jeans or leggings. A fun present for a dog mom who also loves her coffee. The fabric is synthetic fiber. Check the size guide before you order.",
-  "alt": "Woman wearing a cream sweatshirt with a dachshund in a pink beret holding a cup",
-  "tags": [
-   "dachshund",
-   "dog",
-   "sweatshirt",
-   "apparel",
-   "women"
-  ],
-  "pet": "dog",
-  "type": "apparel",
-  "category": "for-humans/apparel",
-  "collection": "Everyday",
-  "price": 30.16,
-  "sale": null,
-  "colors": [
-   "White",
-   "Black",
-   "Blue",
-   "Grey"
-  ],
-  "sizes": [
-   "S",
-   "M",
-   "L",
-   "XL",
-   "XXL",
-   "XXXL"
-  ],
-  "image": "images/dachshund-print-long-sleeve-sweatshirt-for-women-01.jpg",
-  "photos": [
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-02.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-03.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-04.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-05.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-06.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-07.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-08.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-09.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-10.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-11.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-12.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-13.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-14.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-15.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-16.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-17.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-18.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-19.jpg",
-   "images/dachshund-print-long-sleeve-sweatshirt-for-women-20.jpg"
-  ],
-  "colorImages": {
-   "White": "images/dachshund-print-long-sleeve-sweatshirt-for-women-01.jpg",
-   "Black": "images/dachshund-print-long-sleeve-sweatshirt-for-women-02.jpg",
-   "Blue": "images/dachshund-print-long-sleeve-sweatshirt-for-women-03.jpg",
-   "Grey": "images/dachshund-print-long-sleeve-sweatshirt-for-women-06.jpg"
-  },
-  "videos": [
-   {
-    "src": "videos/dachshund-print-long-sleeve-sweatshirt-for-women-video-1.mp4",
-    "poster": "images/dachshund-print-long-sleeve-sweatshirt-for-women-01.jpg"
-   }
-  ],
-  "guideHead": [
-   "Size",
-   "US Size",
-   "Shoulder Width",
-   "Bust (laid flat)",
-   "Length",
-   "Sleeve Length"
-  ],
-  "sizeGuide": [
-   [
-    "S",
-    "4",
-    "20.87",
-    "21.26",
-    "25.20",
-    "22.05"
-   ],
-   [
-    "M",
-    "6",
-    "22.05",
-    "22.05",
-    "26.38",
-    "22.44"
-   ],
-   [
-    "L",
-    "08/10",
-    "22.83",
-    "23.23",
-    "27.56",
-    "22.83"
-   ],
-   [
-    "XL",
-    "12",
-    "23.62",
-    "24.41",
-    "28.74",
-    "23.23"
-   ],
-   [
-    "XXL",
-    "14",
-    "24.02",
-    "25.20",
-    "29.53",
-    "23.62"
-   ],
-   [
-    "XXXL",
-    "16",
-    "24.41",
-    "25.98",
-    "30.31",
-    "24.02"
-   ]
-  ],
-  "sizePrices": {
-   "S": 30.16,
-   "M": 30.16,
-   "L": 30.16,
-   "XL": 30.16,
-   "XXL": 30.16,
-   "XXXL": 30.16
-  }
+ "id": "dachshund-print-long-sleeve-sweatshirt-for-women",
+ "name": "Dachshund Print Long Sleeve Sweatshirt for Women",
+ "seoTitle": "Dachshund Sweatshirt for Women, Long Sleeve",
+ "metaDescription": "Dachshund sweatshirt for women with a round neck and a Parisian pup print. A sweet gift for dog moms. Shop yours.",
+ "hook": "A little Parisian pup for your coffee run.",
+ "description": "This dachshund sweatshirt for women features a little Parisian pup in a pink beret and round glasses, holding a cup of coffee. It has long sleeves and a round neck, and pairs easily with black jeans or leggings. A fun present for a dog mom who also loves her coffee. The fabric is synthetic fiber. Check the size guide before you order.",
+ "alt": "Woman wearing a cream sweatshirt with a dachshund in a pink beret holding a cup",
+ "tags": [
+  "dachshund",
+  "dog",
+  "sweatshirt",
+  "apparel",
+  "women"
+ ],
+ "pet": "dog",
+ "type": "apparel",
+ "category": "for-humans/apparel",
+ "collection": "Everyday",
+ "price": 30.16,
+ "sale": null,
+ "colors": [
+  "White",
+  "Black",
+  "Blue",
+  "Grey"
+ ],
+ "sizes": [
+  "S",
+  "M",
+  "L",
+  "XL",
+  "XXL",
+  "XXXL"
+ ],
+ "image": "images/dachshund-print-long-sleeve-sweatshirt-for-women-01.jpg",
+ "photos": [
+  "images/dachshund-print-long-sleeve-sweatshirt-for-women-02.jpg",
+  "images/dachshund-print-long-sleeve-sweatshirt-for-women-03.jpg",
+  "images/dachshund-print-long-sleeve-sweatshirt-for-women-05.jpg",
+  "images/dachshund-print-long-sleeve-sweatshirt-for-women-06.jpg"
+ ],
+ "colorImages": {
+  "White": "images/dachshund-print-long-sleeve-sweatshirt-for-women-01.jpg",
+  "Black": "images/dachshund-print-long-sleeve-sweatshirt-for-women-02.jpg",
+  "Blue": "images/dachshund-print-long-sleeve-sweatshirt-for-women-03.jpg",
+  "Grey": "images/dachshund-print-long-sleeve-sweatshirt-for-women-06.jpg"
  },
+ "videos": [
+  {
+   "src": "videos/dachshund-print-long-sleeve-sweatshirt-for-women-video-1.mp4",
+   "poster": "images/dachshund-print-long-sleeve-sweatshirt-for-women-01.jpg"
+  }
+ ],
+ "guideHead": [
+  "Size",
+  "US Size",
+  "Shoulder Width",
+  "Bust (laid flat)",
+  "Length",
+  "Sleeve Length"
+ ],
+ "sizeGuide": [
+  [
+   "S",
+   "4",
+   "20.87",
+   "21.26",
+   "25.20",
+   "22.05"
+  ],
+  [
+   "M",
+   "6",
+   "22.05",
+   "22.05",
+   "26.38",
+   "22.44"
+  ],
+  [
+   "L",
+   "08/10",
+   "22.83",
+   "23.23",
+   "27.56",
+   "22.83"
+  ],
+  [
+   "XL",
+   "12",
+   "23.62",
+   "24.41",
+   "28.74",
+   "23.23"
+  ],
+  [
+   "XXL",
+   "14",
+   "24.02",
+   "25.20",
+   "29.53",
+   "23.62"
+  ],
+  [
+   "XXXL",
+   "16",
+   "24.41",
+   "25.98",
+   "30.31",
+   "24.02"
+  ]
+ ],
+ "sizePrices": {
+  "S": 30.16,
+  "M": 30.16,
+  "L": 30.16,
+  "XL": 30.16,
+  "XXL": 30.16,
+  "XXXL": 30.16
+ }
+},
  {
   "id": "dachshund-slippers-for-women",
   "name": "Dachshund Slippers for Women",
