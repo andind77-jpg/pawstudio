@@ -563,3 +563,9 @@ main.home .tiles .tile small { display: block; font-size: .75rem; }
 #product .model img{display:block;width:84px;height:84px;object-fit:cover;border-radius:12px;margin:0 auto .2rem}
 .thumbs .other-style{position:relative;display:block;aspect-ratio:1;border:1px solid #d9d2c5;border-radius:12px;overflow:hidden}
 .thumbs .other-style span{position:absolute;left:0;right:0;bottom:0;background:#455447d9;color:#fff;font-size:.75rem;text-align:center}
+
+/* Suggestions under a product */
+.suggest h2{margin:2.5rem 0 1rem;text-align:center}
+.grid.recs{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.recs .card{min-width:0}.recs .card h3{font-size:.95rem}
+@media(max-width:800px){.grid.recs{grid-template-columns:repeat(2,minmax(0,1fr))}}

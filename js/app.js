@@ -160,6 +160,26 @@ function slider(box, p) {
   }));
 }
 
+// Suggestions under each product. Headings follow the product and the month.
+function recommend() {
+  const box = $('#product'); if (!box) return;
+  const p = find(new URLSearchParams(location.search).get('id')); if (!p) return;
+  const skip = new Set([p.id, ...(p.models || []).map(([, id]) => id)]);
+  const others = PRODUCTS.filter(x => !x.hidden && !skip.has(x.id)).sort(() => Math.random() - .5);
+  const text = x => `${x.id} ${x.category || ''} ${x.type || ''}`;
+  const kind = /pajama|sleep/.test(text(p)) ? 'Complete your cozy night set' : /tote|bag/.test(text(p)) ? 'Pack your travel set'
+    : /blanket|home/.test(text(p)) ? 'Make home extra cozy' : /slipper|footwear/.test(text(p)) ? 'Pair it with your comfiest look' : 'Complete your look';
+  const season = ['New year, new cozy', 'Gifts for your beloved', 'Gifts for your beloved', 'Spring favorites', 'Gifts for pet moms', 'Summer favorites',
+    'Summer favorites', 'Your next favorite', 'Cozy season picks', 'Holiday gift ideas', 'Holiday gift ideas', 'New year, new cozy'][new Date().getMonth()];
+  // First row: same pet lover, a different kind of item. Second row: gift ideas.
+  const score = x => (x.pet === p.pet ? 1 : 0) + (x.category !== p.category ? 2 : 0);
+  const first = [...others].sort((x, y) => score(y) - score(x)).slice(0, 4);
+  const second = others.filter(x => !first.includes(x)).slice(0, 4);
+  const row = (title, list) => list.length ? `<h2>${title}</h2><div class="grid recs">${list.map(x => `<a class="card" href="product.html?id=${x.id}">
+    <img src="${x.image}" alt="${x.name}" loading="lazy" width="400" height="500"><h3>${x.name}</h3>${priceHTML(x)}</a>`).join('')}</div>` : '';
+  box.insertAdjacentHTML('afterend', `<section class="suggest">${row(kind, first)}${row(season, second)}</section>`);
+}
+
 function cartPage() {
   const box = $('#cart'); if (!box) return;
   const cart = getCart();
@@ -298,7 +318,7 @@ function carousel() {
   addEventListener('resize', () => { if (el.children.length !== count()) el.replaceChildren(...pick()); });
 }
 
-layout(); grids(); carousel(); categories(); search(); productPage(); cartPage(); share(); productStories();
+layout(); grids(); carousel(); categories(); search(); productPage(); recommend(); cartPage(); share(); productStories();
 
 // PAYPAL CHECKOUT
 const form = $('#checkout');
