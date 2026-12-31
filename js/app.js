@@ -116,8 +116,10 @@ function slider(box, p) {
   // All other photos sit small under the big one. The one clicked swaps places with the big one.
   const thumbs = Object.assign(document.createElement('div'), { className: 'thumbs' });
   let shown = 0;
+  const styles = (p.models || []).filter(([, id]) => id !== p.id && find(id))
+    .flatMap(([label, id]) => [find(id).image, ...(find(id).photos || [])].map(src => [label, id, src]));
   let picks = slides.map((s, i) => i).slice(1);
-  thumbs.style.gridTemplateColumns = `repeat(${Math.min(5, Math.max(3, picks.length))}, 1fr)`;
+  thumbs.style.gridTemplateColumns = `repeat(${Math.min(5, Math.max(3, picks.length + styles.length))}, 1fr)`;
   const draw = () => thumbs.replaceChildren(...picks.map(n => {
     const s = slides[n], video = s.tagName === 'VIDEO';
     const b = Object.assign(document.createElement('button'), { type: 'button', className: video ? 'video' : '' });
@@ -125,6 +127,11 @@ function slider(box, p) {
     b.append(Object.assign(document.createElement('img'), { src: video ? s.getAttribute('poster') || p.image : s.getAttribute('src'), alt: '' }));
     b.onclick = () => show(n);
     return b;
+  }), ...styles.map(([label, id, src]) => {
+    // Photos of the other style. Clicking opens that style, so the cart gets the right item.
+    const link = Object.assign(document.createElement('a'), { href: `product.html?id=${id}`, className: 'other-style' });
+    link.append(Object.assign(document.createElement('img'), { src, alt: `${label} style` }), Object.assign(document.createElement('span'), { textContent: label }));
+    return link;
   }));
   const sync = () => { if (now === shown) return; const i = picks.indexOf(now); if (i >= 0) picks[i] = shown; shown = now; draw(); };
   const show = n => {
