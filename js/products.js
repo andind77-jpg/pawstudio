@@ -698,140 +698,140 @@ const PRODUCTS = [
   }
  },
  {
- "id": "dachshund-print-long-sleeve-sweatshirt-for-women",
- "name": "Dachshund Print Long Sleeve Sweatshirt for Women",
- "seoTitle": "Dachshund Sweatshirt for Women, Long Sleeve",
- "metaDescription": "Dachshund sweatshirt for women with a round neck and a Parisian pup print. A sweet gift for dog moms. Shop yours.",
- "hook": "A little Parisian pup for your coffee run.",
- "description": "This dachshund sweatshirt for women features a little Parisian pup in a pink beret and round glasses, holding a cup of coffee. It has long sleeves and a round neck, and pairs easily with black jeans or leggings. A fun present for a dog mom who also loves her coffee. The fabric is synthetic fiber. Check the size guide before you order.",
- "alt": "Woman wearing a cream sweatshirt with a dachshund in a pink beret holding a cup",
- "tags": [
-  "dachshund",
-  "dog",
-  "sweatshirt",
-  "apparel",
-  "women"
- ],
- "pet": "dog",
- "type": "apparel",
- "category": "for-humans/apparel",
- "collection": "Everyday",
- "price": 30.16,
- "sale": null,
- "colors": [
-  "White",
-  "Black",
-  "Blue",
-  "Grey",
-  "Navy",
-  "Pink",
-  "Red",
-  "Cream",
-  "Dark Red"
- ],
- "sizes": [
-  "S",
-  "M",
-  "L",
-  "XL",
-  "XXL",
-  "XXXL"
- ],
- "image": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-white.jpg",
- "photos": [
-  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-black.jpg",
-  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-blue.jpg",
-  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-grey.jpg",
-  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-navy.jpg",
-  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-pink.jpg",
-  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-red.jpg",
-  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-cream.jpg",
-  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-dark-red.jpg"
- ],
- "colorImages": {
-  "White": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-white.jpg",
-  "Black": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-black.jpg",
-  "Blue": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-blue.jpg",
-  "Grey": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-grey.jpg",
-  "Navy": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-navy.jpg",
-  "Pink": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-pink.jpg",
-  "Red": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-red.jpg",
-  "Cream": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-cream.jpg",
-  "Dark Red": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-dark-red.jpg"
- },
- "videos": [
-  {
-   "src": "videos/dachshund-print-long-sleeve-sweatshirt-for-women-video-01.mp4",
-   "poster": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-video-poster.jpg"
-  }
- ],
- "guideHead": [
-  "Size",
-  "US Size",
-  "Shoulder Width",
-  "Bust (laid flat)",
-  "Length",
-  "Sleeve Length"
- ],
- "sizeGuide": [
-  [
+  "id": "dachshund-print-long-sleeve-sweatshirt-for-women",
+  "name": "Dachshund Print Long Sleeve Sweatshirt for Women",
+  "seoTitle": "Dachshund Sweatshirt for Women, Long Sleeve",
+  "metaDescription": "Dachshund sweatshirt for women with a round neck and a Parisian pup print. A sweet gift for dog moms. Shop yours.",
+  "hook": "A little Parisian pup for your coffee run.",
+  "description": "This dachshund sweatshirt for women features a little Parisian pup in a pink beret and round glasses, holding a cup of coffee. It has long sleeves and a round neck, and pairs easily with black jeans or leggings. A fun present for a dog mom who also loves her coffee. The fabric is synthetic fiber. Check the size guide before you order.",
+  "alt": "Woman wearing a cream sweatshirt with a dachshund in a pink beret holding a cup",
+  "tags": [
+   "dachshund",
+   "dog",
+   "sweatshirt",
+   "apparel",
+   "women"
+  ],
+  "pet": "dog",
+  "type": "apparel",
+  "category": "for-humans/apparel",
+  "collection": "Everyday",
+  "price": 30.16,
+  "sale": null,
+  "colors": [
+   "White",
+   "Black",
+   "Blue",
+   "Grey",
+   "Navy",
+   "Pink",
+   "Red",
+   "Cream",
+   "Dark Red"
+  ],
+  "sizes": [
    "S",
-   "4",
-   "20.87",
-   "21.26",
-   "25.20",
-   "22.05"
-  ],
-  [
    "M",
-   "6",
-   "22.05",
-   "22.05",
-   "26.38",
-   "22.44"
-  ],
-  [
    "L",
-   "08/10",
-   "22.83",
-   "23.23",
-   "27.56",
-   "22.83"
-  ],
-  [
    "XL",
-   "12",
-   "23.62",
-   "24.41",
-   "28.74",
-   "23.23"
-  ],
-  [
    "XXL",
-   "14",
-   "24.02",
-   "25.20",
-   "29.53",
-   "23.62"
+   "XXXL"
   ],
-  [
-   "XXXL",
-   "16",
-   "24.41",
-   "25.98",
-   "30.31",
-   "24.02"
-  ]
- ],
- "sizePrices": {
-  "S": 30.16,
-  "M": 30.16,
-  "L": 30.16,
-  "XL": 30.16,
-  "XXL": 30.16,
-  "XXXL": 30.16
- }
-},
+  "image": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-white.jpg",
+  "photos": [
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-black.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-blue.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-grey.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-navy.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-pink.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-red.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-cream.jpg",
+   "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-dark-red.jpg"
+  ],
+  "colorImages": {
+   "White": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-white.jpg",
+   "Black": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-black.jpg",
+   "Blue": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-blue.jpg",
+   "Grey": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-grey.jpg",
+   "Navy": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-navy.jpg",
+   "Pink": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-pink.jpg",
+   "Red": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-red.jpg",
+   "Cream": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-cream.jpg",
+   "Dark Red": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-dark-red.jpg"
+  },
+  "videos": [
+   {
+    "src": "videos/dachshund-print-long-sleeve-sweatshirt-for-women-video-01.mp4",
+    "poster": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-video-poster.jpg"
+   }
+  ],
+  "guideHead": [
+   "Size",
+   "US Size",
+   "Shoulder Width",
+   "Bust (laid flat)",
+   "Length",
+   "Sleeve Length"
+  ],
+  "sizeGuide": [
+   [
+    "S",
+    "4",
+    "20.87",
+    "21.26",
+    "25.20",
+    "22.05"
+   ],
+   [
+    "M",
+    "6",
+    "22.05",
+    "22.05",
+    "26.38",
+    "22.44"
+   ],
+   [
+    "L",
+    "08/10",
+    "22.83",
+    "23.23",
+    "27.56",
+    "22.83"
+   ],
+   [
+    "XL",
+    "12",
+    "23.62",
+    "24.41",
+    "28.74",
+    "23.23"
+   ],
+   [
+    "XXL",
+    "14",
+    "24.02",
+    "25.20",
+    "29.53",
+    "23.62"
+   ],
+   [
+    "XXXL",
+    "16",
+    "24.41",
+    "25.98",
+    "30.31",
+    "24.02"
+   ]
+  ],
+  "sizePrices": {
+   "S": 30.16,
+   "M": 30.16,
+   "L": 30.16,
+   "XL": 30.16,
+   "XXL": 30.16,
+   "XXXL": 30.16
+  }
+ },
  {
   "id": "dachshund-slippers-for-women",
   "name": "Dachshund Slippers for Women",
@@ -975,5 +975,112 @@ const PRODUCTS = [
    "150x200 cm": 71
   }
  },
- {"id": "3d-printed-quilted-travel-tote-dog-travel-bags", "name": "3d Printed Quilted Travel Tote | Dog Travel Bags", "seoTitle": "3d Printed Quilted Travel Tote for Pet Lovers", "metaDescription": "Quilted-look travel tote with dog designs: spaniels, pugs or a golden retriever. A fun gift for dog lovers.", "hook": "Pack your bag. Your pet is coming too, in print.", "description": "Take your love of pets on every trip with this 3d printed quilted travel tote. It has a cheerful design, printed in a quilted look. The material is polyester. It is not water resistant, so keep it away from water and wet sand. Use it for a weekend away, the gym or an overnight stay. Looking for a travel bag or a duffle bag? This one does both jobs. It also makes a cheerful gift for pet lovers for birthdays and holidays. Check the measurements before you order, so you know it fits what you plan to pack.", "alt": "3d Printed Quilted Travel Tote with printed design | Dog Travel Bags", "tags": ["bags", "travel", "women", "3D Printed", "Quilted Printed"], "pet": "", "type": "bags", "category": "for-humans/bags", "collection": "Everyday", "price": 47.41, "sale": null, "colors": ["Spaniel Friends", "Cozy Cocker Spaniel", "Holiday Pugs", "Starry Golden Retriever"], "sizes": ["One Size"], "image": "images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-01-3d-printed-quilted-travel-tote-dog-travel-bag-english-cocker-spaniel.jpg", "photos": ["images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-02-3d-printed-quilted-travel-tote-dog-travel-bag-english-cocker-spaniel2.jpg", "images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-03-3d-printed-quilted-travel-tote-dog-travel-bag-pug.jpg", "images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-04-3d-printed-quilted-travel-tote-dog-travel-bag-golden-retriever.jpg"], "guideHead": ["Item as Described", "3.8 Below Average"], "optionName": "Design", "colorImages": {"Spaniel Friends": "images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-01-3d-printed-quilted-travel-tote-dog-travel-bag-english-cocker-spaniel.jpg", "Cozy Cocker Spaniel": "images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-02-3d-printed-quilted-travel-tote-dog-travel-bag-english-cocker-spaniel2.jpg", "Holiday Pugs": "images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-03-3d-printed-quilted-travel-tote-dog-travel-bag-pug.jpg", "Starry Golden Retriever": "images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-04-3d-printed-quilted-travel-tote-dog-travel-bag-golden-retriever.jpg"}}
+ {
+  "id": "3d-printed-quilted-travel-tote-dog-travel-bags",
+  "name": "3d Printed Quilted Travel Tote | Dog Travel Bags",
+  "seoTitle": "3d Printed Quilted Travel Tote for Pet Lovers",
+  "metaDescription": "Quilted-look travel tote with dog designs: spaniels, pugs or a golden retriever. A fun gift for dog lovers.",
+  "hook": "Pack your bag. Your pet is coming too, in print.",
+  "description": "Take your love of pets on every trip with this 3d printed quilted travel tote. It has a cheerful design, printed in a quilted look. The material is polyester. It is not water resistant, so keep it away from water and wet sand. Use it for a weekend away, the gym or an overnight stay. Looking for a travel bag or a duffle bag? This one does both jobs. It also makes a cheerful gift for pet lovers for birthdays and holidays. Check the measurements before you order, so you know it fits what you plan to pack.",
+  "alt": "3d Printed Quilted Travel Tote with printed design | Dog Travel Bags",
+  "tags": [
+   "bags",
+   "travel",
+   "women",
+   "3D Printed",
+   "Quilted Printed"
+  ],
+  "pet": "",
+  "type": "bags",
+  "category": "for-humans/bags",
+  "collection": "Everyday",
+  "price": 47.41,
+  "sale": null,
+  "colors": [
+   "Spaniel Friends",
+   "Cozy Cocker Spaniel",
+   "Holiday Pugs",
+   "Starry Golden Retriever"
+  ],
+  "sizes": [
+   "One Size"
+  ],
+  "image": "images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-01-3d-printed-quilted-travel-tote-dog-travel-bag-english-cocker-spaniel.jpg",
+  "photos": [
+   "images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-02-3d-printed-quilted-travel-tote-dog-travel-bag-english-cocker-spaniel2.jpg",
+   "images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-03-3d-printed-quilted-travel-tote-dog-travel-bag-pug.jpg",
+   "images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-04-3d-printed-quilted-travel-tote-dog-travel-bag-golden-retriever.jpg"
+  ],
+  "guideHead": [
+   "Item as Described",
+   "3.8 Below Average"
+  ],
+  "optionName": "Design",
+  "colorImages": {
+   "Spaniel Friends": "images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-01-3d-printed-quilted-travel-tote-dog-travel-bag-english-cocker-spaniel.jpg",
+   "Cozy Cocker Spaniel": "images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-02-3d-printed-quilted-travel-tote-dog-travel-bag-english-cocker-spaniel2.jpg",
+   "Holiday Pugs": "images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-03-3d-printed-quilted-travel-tote-dog-travel-bag-pug.jpg",
+   "Starry Golden Retriever": "images/3d-printed-quilted-travel-tote-dog-travel-bags/3d-printed-quilted-travel-tote-04-3d-printed-quilted-travel-tote-dog-travel-bag-golden-retriever.jpg"
+  }
+ },
+ {
+  "id": "dog-quilted-tote-bag",
+  "name": "Dog Quilted Tote Bag",
+  "seoTitle": "Dog Quilted Tote Bag for Dog Moms",
+  "metaDescription": "Dog Quilted Tote Bag with a cheerful printed design. A fun gift for dog moms. Shop yours.",
+  "hook": "For the friend who never stops talking about the dog.",
+  "description": "Take your love of dogs on every trip with this dog quilted tote bag. It has pomerian, labrador, pug,corgi,king charles, dachshund,bulldog, printed in a quilted look. The material is polyester. It is not water resistant, so keep it away from water and wet sand. Use it for a weekend away, the gym or an overnight stay. Looking for a dog travel bag or a dog duffle bag? This one does both jobs. It also makes a cheerful gift for dog moms for birthdays and holidays. \nDog Lover Accessories, Cute Animal Tote Bag, Printed Canvas Tote, Pet Themed Handbag, Fashion Shopping Bag, Everyday Carry Bag, Dog Gift Ideas, Puppy Print Bag, Quilted Shoulder Bag, Cute Pet Accessories, Animal Print Handbag, Dog Mom Gift",
+  "alt": "Dog Quilted Tote Bag with printed design",
+  "tags": [
+   "dog",
+   "bags",
+   "travel",
+   "women"
+  ],
+  "pet": "dog",
+  "type": "bags",
+  "category": "for-humans/bags",
+  "collection": "Everyday",
+  "price": 47.41,
+  "sale": null,
+  "colors": [
+   "Corgi",
+   "Pomerian",
+   "Poodle",
+   "Kingcharles Spaniel",
+   "Corgi Butterfly",
+   "Bulldog",
+   "Pug",
+   "Dachshund",
+   "Labrador"
+  ],
+  "sizes": [
+   "One Size"
+  ],
+  "image": "images/dog-quilted-tote-bag/dog-quilted-tote-bag-01-corgi.jpg",
+  "photos": [
+   "images/dog-quilted-tote-bag/dog-quilted-tote-bag-02-pomerian.jpg",
+   "images/dog-quilted-tote-bag/dog-quilted-tote-bag-03-poodle.jpg",
+   "images/dog-quilted-tote-bag/dog-quilted-tote-bag-04-kingcharles-spaniel.jpg",
+   "images/dog-quilted-tote-bag/dog-quilted-tote-bag-05-3-corgi.jpg",
+   "images/dog-quilted-tote-bag/dog-quilted-tote-bag-06-corgi-butterfly.jpg",
+   "images/dog-quilted-tote-bag/dog-quilted-tote-bag-07-bulldog.jpg",
+   "images/dog-quilted-tote-bag/dog-quilted-tote-bag-08-pug.jpg",
+   "images/dog-quilted-tote-bag/dog-quilted-tote-bag-09-dachshund.jpg",
+   "images/dog-quilted-tote-bag/dog-quilted-tote-bag-10-corgi4.jpg",
+   "images/dog-quilted-tote-bag/dog-quilted-tote-bag-11-labrador.jpg",
+   "images/dog-quilted-tote-bag/dog-quilted-tote-bag-13.jpg"
+  ],
+  "colorImages": {
+   "Corgi": "images/dog-quilted-tote-bag/dog-quilted-tote-bag-01-corgi.jpg",
+   "Pomerian": "images/dog-quilted-tote-bag/dog-quilted-tote-bag-02-pomerian.jpg",
+   "Poodle": "images/dog-quilted-tote-bag/dog-quilted-tote-bag-03-poodle.jpg",
+   "Kingcharles Spaniel": "images/dog-quilted-tote-bag/dog-quilted-tote-bag-04-kingcharles-spaniel.jpg",
+   "Corgi Butterfly": "images/dog-quilted-tote-bag/dog-quilted-tote-bag-06-corgi-butterfly.jpg",
+   "Bulldog": "images/dog-quilted-tote-bag/dog-quilted-tote-bag-07-bulldog.jpg",
+   "Pug": "images/dog-quilted-tote-bag/dog-quilted-tote-bag-08-pug.jpg",
+   "Dachshund": "images/dog-quilted-tote-bag/dog-quilted-tote-bag-09-dachshund.jpg",
+   "Labrador": "images/dog-quilted-tote-bag/dog-quilted-tote-bag-11-labrador.jpg"
+  }
+ }
 ];
