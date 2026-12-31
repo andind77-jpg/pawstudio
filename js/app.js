@@ -113,10 +113,11 @@ function slider(box, p) {
   const slides = [...strip.children];
   let now = 0;
   const count = Object.assign(document.createElement('span'), { className: 'count' });
-  // Three small photos under the big one. The one clicked swaps places with the big one.
+  // All other photos sit small under the big one. The one clicked swaps places with the big one.
   const thumbs = Object.assign(document.createElement('div'), { className: 'thumbs' });
   let shown = 0;
-  let picks = slides.map((s, i) => i).slice(1, 4);
+  let picks = slides.map((s, i) => i).slice(1);
+  thumbs.style.gridTemplateColumns = `repeat(${Math.min(5, Math.max(3, picks.length))}, 1fr)`;
   const draw = () => thumbs.replaceChildren(...picks.map(n => {
     const s = slides[n], video = s.tagName === 'VIDEO';
     const b = Object.assign(document.createElement('button'), { type: 'button', className: video ? 'video' : '' });
