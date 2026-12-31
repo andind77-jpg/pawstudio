@@ -722,7 +722,12 @@ const PRODUCTS = [
   "White",
   "Black",
   "Blue",
-  "Grey"
+  "Grey",
+  "Navy",
+  "Pink",
+  "Red",
+  "Cream",
+  "Dark Red"
  ],
  "sizes": [
   "S",
@@ -732,23 +737,32 @@ const PRODUCTS = [
   "XXL",
   "XXXL"
  ],
- "image": "images/dachshund-print-long-sleeve-sweatshirt-for-women-01.jpg",
+ "image": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-white.jpg",
  "photos": [
-  "images/dachshund-print-long-sleeve-sweatshirt-for-women-02.jpg",
-  "images/dachshund-print-long-sleeve-sweatshirt-for-women-03.jpg",
-  "images/dachshund-print-long-sleeve-sweatshirt-for-women-05.jpg",
-  "images/dachshund-print-long-sleeve-sweatshirt-for-women-06.jpg"
+  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-black.jpg",
+  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-blue.jpg",
+  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-grey.jpg",
+  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-navy.jpg",
+  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-pink.jpg",
+  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-red.jpg",
+  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-cream.jpg",
+  "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-dark-red.jpg"
  ],
  "colorImages": {
-  "White": "images/dachshund-print-long-sleeve-sweatshirt-for-women-01.jpg",
-  "Black": "images/dachshund-print-long-sleeve-sweatshirt-for-women-02.jpg",
-  "Blue": "images/dachshund-print-long-sleeve-sweatshirt-for-women-03.jpg",
-  "Grey": "images/dachshund-print-long-sleeve-sweatshirt-for-women-06.jpg"
+  "White": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-white.jpg",
+  "Black": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-black.jpg",
+  "Blue": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-blue.jpg",
+  "Grey": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-grey.jpg",
+  "Navy": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-navy.jpg",
+  "Pink": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-pink.jpg",
+  "Red": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-red.jpg",
+  "Cream": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-cream.jpg",
+  "Dark Red": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-dark-red.jpg"
  },
  "videos": [
   {
-   "src": "videos/dachshund-print-long-sleeve-sweatshirt-for-women-video-1.mp4",
-   "poster": "images/dachshund-print-long-sleeve-sweatshirt-for-women-01.jpg"
+   "src": "videos/dachshund-print-long-sleeve-sweatshirt-for-women-video-01.mp4",
+   "poster": "images/dachshund-print-long-sleeve-sweatshirt-for-women/dachshund-print-long-sleeve-sweatshirt-for-women-video-poster.jpg"
   }
  ],
  "guideHead": [
