@@ -153,7 +153,14 @@ function slider(box, p) {
     strip.scrollTo({ left: now * strip.clientWidth, behavior: 'instant' });
     slides[now].animate([{ opacity: .3 }, { opacity: 1 }], 300);
     strip.querySelectorAll('video').forEach(v => { if (v !== slides[now]) v.pause(); });
-    sync(); label();
+    sync(); label(); follow();
+  };
+  // Photo, choice and address stay together: the photo on screen selects its own design.
+  const follow = () => {
+    const src = slides[now].getAttribute('src'), inputs = [...box.querySelectorAll('input[name=Color]')];
+    if (p.colorImages?.[inputs.find(i => i.checked)?.value] === src) return;
+    const input = inputs.find(i => p.colorImages?.[i.value] === src);
+    if (input) { input.checked = true; input.dispatchEvent(new Event('change', { bubbles: true })); }
   };
   const label = () => count.textContent = `${now + 1} / ${slides.length}`;
   if (slides.length > 1) {
@@ -163,7 +170,7 @@ function slider(box, p) {
       b.onclick = () => show(now + step); wrap.append(b);
     }
     wrap.append(count); label(); draw(); box.prepend(Object.assign(document.createElement('div'), { className: 'media' })); box.firstChild.append(wrap, thumbs);
-    strip.addEventListener('scroll', () => { now = Math.round(strip.scrollLeft / strip.clientWidth); sync(); label(); strip.querySelectorAll('video').forEach(v => { if (v !== slides[now]) v.pause(); }); }, { passive: true });
+    strip.addEventListener('scroll', () => { now = Math.round(strip.scrollLeft / strip.clientWidth); sync(); label(); follow(); strip.querySelectorAll('video').forEach(v => { if (v !== slides[now]) v.pause(); }); }, { passive: true });
   }
   box.querySelectorAll('input[name=Color]').forEach(r => r.addEventListener('change', () => {
     const src = p.colorImages?.[r.value]; if (!src) return;
