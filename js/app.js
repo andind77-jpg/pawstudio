@@ -65,10 +65,14 @@ function productPage() {
   const box = $('#product'); if (!box) return;
   const p = find(new URLSearchParams(location.search).get('id'));
   if (!p) { box.innerHTML = '<p>That product was not found. <a href="shop.html">Browse all products</a>.</p>'; return; }
+  // On a motif page the server already set the title, description and canonical address.
+  const motif = $('link[rel=canonical][data-title]');
+  if (!motif) {
   document.title = `${p.seoTitle || p.name} | PAW STUDIO`;
   $('meta[name=description]').content = p.metaDescription || p.description;
   const canon = document.querySelector('link[rel=canonical]') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'canonical' }));
   canon.href = `https://www.pawstudio.store/product?id=${p.id}`;
+  }
   const ld = document.createElement('script'); ld.type = 'application/ld+json';
   ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description,
     image: [p.image, ...(p.photos || [])].map(i => 'https://pawstudio.store/' + i), sku: p.id, brand: { '@type': 'Brand', name: 'PAW STUDIO' },
@@ -81,9 +85,19 @@ function productPage() {
   const guide = p.sizeGuide ? `<h2>Size guide (inches)</h2><div class="size-wrap"><table class="size-guide"><tr>${(p.guideHead || ['Size','Bust','Shoulder','Top length','Sleeve','Waist','Hips','Pants']).map(h => `<th>${h}</th>`).join('')}</tr>${p.sizeGuide.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div><p>${p.guideNote || 'Asian sizing runs small. We suggest ordering 1–2 sizes up. Measurements may vary by about 1 inch, and colors may look slightly different on screen.'}</p>` : '';
   const models = p.models ? `<p>Style</p><p>${p.models.map(([label,id]) => `<a class="model${id === p.id ? ' active' : ''}" href="product.html?id=${id}">${find(id) ? `<img src="${find(id).image}" alt="">` : ''}${label}</a>`).join(' ')}</p>` : '';
   box.innerHTML = `${p.videos || p.photos ? `<div class="gallery">${media}</div>` : media}
-    <form><h1>${p.name}</h1>${models}${choices('Color', p.colors)}${choices('Size', p.sizes || SIZES)}
+    <form><h1>${motif ? motif.dataset.title : p.name}</h1>${models}${choices('Color', p.colors)}${choices('Size', p.sizes || SIZES)}
     <button class="btn">Add to cart</button><div role="status" id="note"></div>${p.hook ? `<p><strong>${p.hook}</strong></p>` : ''}<p>${p.description}</p>${p.tags ? `<p>Tags: ${p.tags.map(t => `<a href="shop.html?q=${t}">${t}</a>`).join(', ')}</p>` : ''}<p><a href="index.html">Home</a> › <a href="shop.html">Shop</a> › <a href="shop.html?cat=${p.category}">${(p.category || '').split('/').pop().replace('-', ' ')}</a></p>${guide}</form>`;
   slider(box, p);
+  // Every choice has its own link: ?id=...&color=...&size=...
+  const wanted = new URLSearchParams(location.search), f = box.querySelector('form');
+  f.addEventListener('change', e => {
+    const key = { Color: 'color', Size: 'size' }[e.target.name]; if (!key) return;
+    const u = new URL(location.href); u.searchParams.set(key, e.target.value); history.replaceState(null, '', u);
+  });
+  for (const [key, name] of [['color', 'Color'], ['size', 'Size']]) {
+    const input = [...f.querySelectorAll(`input[name=${name}]`)].find(i => i.value === wanted.get(key));
+    if (input) { input.checked = true; input.dispatchEvent(new Event('change', { bubbles: true })); }
+  }
   // Big price box above the button; both prices follow the chosen size and colour.
   box.querySelector('form .btn').insertAdjacentHTML('beforebegin', `<div class="price-box" role="status"><small>Price</small>${priceHTML(p)}</div>`);
   box.querySelector('form').addEventListener('change', e => {
@@ -245,11 +259,23 @@ function categories() {
 // Share buttons on product and blog pages.
 function share() {
   const box = $('[data-share]') || $('#product form'); if (!box) return;
-  const link = $('link[rel=canonical]').href, img = $('#product img, #blog img');
-  const u = encodeURIComponent(link), t = encodeURIComponent(document.title);
-  const pin = `https://www.pinterest.com/pin/create/button/?url=${u}&media=${encodeURIComponent(img ? img.src : '')}&description=${t}`;
-  box.insertAdjacentHTML('beforeend', `<p class="share">Share: <a href="${pin}" target="_blank" rel="noopener">Pinterest</a> <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener">Facebook</a> <button type="button" class="link">Copy link</button></p>`);
+  box.insertAdjacentHTML('beforeend', `<p class="share">Share: <a class="pin" target="_blank" rel="noopener">Pinterest</a> <a class="fb" target="_blank" rel="noopener">Facebook</a> <button type="button" class="link">Copy link</button></p>`);
   const copy = box.querySelector('.share button');
+  let link;
+  // The shared link keeps the chosen design, colour and size.
+  const fill = () => {
+    const u = new URL($('link[rel=canonical]').href), now = new URLSearchParams(location.search);
+    for (const key of ['color', 'size']) if (now.get(key)) u.searchParams.set(key, now.get(key));
+    link = u.href;
+    const photo = $('.slider') ? $('.slides').children[Math.round($('.slides').scrollLeft / $('.slides').clientWidth) || 0] : $('#product img, #blog img');
+    const picked = $('#product input[name=Color]:checked')?.closest('label').querySelector('img');
+    const media = (picked || photo)?.src || '';
+    box.querySelector('.pin').href = `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(link)}&media=${encodeURIComponent(media)}&description=${encodeURIComponent(document.title)}`;
+    box.querySelector('.fb').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`;
+    copy.textContent = 'Copy link';
+  };
+  fill();
+  box.addEventListener('change', fill);
   copy.onclick = () => navigator.clipboard.writeText(link).then(() => copy.textContent = 'Link copied');
 }
 // Product page: link to the blog posts that feature this product.
