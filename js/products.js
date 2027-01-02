@@ -1082,5 +1082,78 @@ const PRODUCTS = [
    "Dachshund": "images/dog-quilted-tote-bag/dog-quilted-tote-bag-09-dachshund.jpg",
    "Labrador": "images/dog-quilted-tote-bag/dog-quilted-tote-bag-11-labrador.jpg"
   }
+ },
+ {
+  "id": "dachshund-print-pajamas-for-women-short-pajamas-for-women",
+  "name": "Dachshund Print Pajamas for Women | Short Pajamas for Women",
+  "seoTitle": "Dachshund Print Pajamas for Women with Shorts",
+  "metaDescription": "Dachshund Print Short Pajamas for Women with matching shorts. A sweet gift for dog moms. \nSummer Cute Dress Up Dachshund Print Sleepwear. Shop yours..!",
+  "hook": "POV: your dachshund isn’t the only cute one on the couch.",
+  "description": "Sweet dreams are even better with dachshunds! This adorable short pajama set for women features a playful print of cute little sausage dogs in colorful outfits, adding a fun & charming touch to your bedtime style.\nThe set includes a short-sleeve button-up top with a classic collar and matching shorts. Perfect for lounging at home, relaxing on lazy weekends, or enjoying a cozy night's sleep. A lovely choice for dachshund moms and dog lovers who want their sleepwear to be as cute as their furry friends!",
+  "alt": "Woman wearing dachshund print pajamas",
+  "tags": [
+   "dachshund",
+   "dog",
+   "pajamas",
+   "sleepwear",
+   "women"
+  ],
+  "pet": "dog",
+  "type": "sleepwear",
+  "category": "for-humans/sleepwear",
+  "collection": "Everyday",
+  "price": 40.77,
+  "sale": null,
+  "colors": [
+   "Multi"
+  ],
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "image": "images/dachshund-print-pajamas-for-women-short-pajamas-for-women/dachshund-print-pajamas-for-women-01-multi.jpg",
+  "photos": [
+   "images/dachshund-print-pajamas-for-women-short-pajamas-for-women/dachshund-print-pajamas-for-women-02.jpg",
+   "images/dachshund-print-pajamas-for-women-short-pajamas-for-women/dachshund-print-pajamas-for-women-03.jpg",
+   "images/dachshund-print-pajamas-for-women-short-pajamas-for-women/dachshund-print-pajamas-for-women-04.jpg",
+   "images/dachshund-print-pajamas-for-women-short-pajamas-for-women/dachshund-print-pajamas-for-women-05.jpg"
+  ],
+  "colorImages": {
+   "Multi": "images/dachshund-print-pajamas-for-women-short-pajamas-for-women/dachshund-print-pajamas-for-women-01-multi.jpg"
+  },
+  "guideHead": [
+   "Size",
+   "US Size",
+   "Bust Size",
+   "Length"
+  ],
+  "sizeGuide": [
+   [
+    "S",
+    "4",
+    "38.58",
+    "24.02"
+   ],
+   [
+    "M",
+    "6",
+    "40.16",
+    "24.41"
+   ],
+   [
+    "L",
+    "8",
+    "42.52",
+    "25.20"
+   ],
+   [
+    "XL",
+    "10",
+    "44.88",
+    "25.59"
+   ]
+  ]
  }
 ];
